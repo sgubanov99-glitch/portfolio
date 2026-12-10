@@ -1,1 +1,255 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Портфолио — фронтенд-разработчик</title>
+  <meta name="description" content="Кейсы и живые демо: PWA «Умный садовод», лендинги, веб-приложения, инфографика. Vanilla JS, Canvas, Service Worker, Figma." />
+  <meta name="author" content="Сергей Губанов" />
 
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Портфолио — фронтенд-разработчик" />
+  <meta property="og:description" content="Кейсы и живые демо: PWA, лендинги, веб-приложения, инфографика." />
+  <meta property="og:image" content="assets/og.png" />
+  <meta property="og:url" content="https://sgubanov99-glitch.github.io/portfolio/" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Neucha&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/portfolio.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="logo" aria-label="Наверх">
+        <span class="logo-mark">🌱</span>
+        <span class="logo-text">portfolio</span>
+      </a>
+      <nav class="nav">
+        <a href="#about">Обо мне</a>
+        <a href="#skills">Навыки</a>
+        <a href="#work">Проекты</a>
+        <a href="#contact">Контакты</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <p class="eyebrow">Фронтенд · Продуктовый дизайн интерфейсов</p>
+          <h1>Сергей Губанов</h1>
+          <p class="lede">
+            Делаю веб-продукты, которые <em>работают офлайн</em>, быстро грузятся и нравятся пользователям.
+            Флагман — PWA «Умный садовод» с 60+ ревизиями и живыми пользователями.
+          </p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#work">Смотреть проекты</a>
+            <a class="btn btn-ghost" href="#contact">Связаться</a>
+          </div>
+          <ul class="hero-stats">
+            <li><strong>80+</strong><span>ревизий флагмана</span></li>
+            <li><strong>62/62</strong><span>самопроверка PASS</span></li>
+            <li><strong>7/7</strong><span>офлайн-матрица</span></li>
+          </ul>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="hero-card">
+            <div class="hero-card-head">
+              <span class="dot dot-r"></span>
+              <span class="dot dot-y"></span>
+              <span class="dot dot-g"></span>
+              <code>smart-gardener.app</code>
+            </div>
+            <div class="hero-card-body">
+              <div class="tile tile-olive">Схема 2D/3D</div>
+              <div class="tile tile-rose">Календарь фаз</div>
+              <div class="tile tile-sand">Постер · печать</div>
+              <div class="tile tile-sky">Service Worker</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section">
+      <div class="container section-inner two-col">
+        <div class="col-text">
+          <p class="kicker">Обо мне</p>
+          <h2>Инженер и дизайнер в одном лице</h2>
+          <p>
+            Пишу <strong>vanilla JavaScript</strong> без тяжёлых фреймворков там, где это даёт
+            скорость и малый вес. Люблю доводить продукт до мелочей: типографика, микроанимации,
+            доступность, офлайн-сценарии.
+          </p>
+          <p>
+            За последний год собрал с нуля PWA-планировщик дачного участка: 2D/3D схема,
+            календарь фаз с учётом региона, совместимость культур, сидераты и компаньоны,
+            экспорт в постер и печать. Довёл Lighthouse Performance до 91 и LCP до 2.9s.
+          </p>
+          <p>
+            Параллельно беру коммерческие проекты: лендинги, калькуляторы, инфографика
+            для маркетплейсов, Telegram-боты. Делаю быстро, аккуратно, с живой демо-ссылкой.
+          </p>
+        </div>
+        <div class="col-visual">
+          <div class="portrait">
+            <div class="portrait-placeholder">Ваше фото</div>
+            <!-- Замените на: <img src="assets/hero.jpg" alt="Сергей Губанов" /> -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="section section-alt">
+      <div class="container">
+        <p class="kicker">Навыки</p>
+        <h2>Стек и инструменты</h2>
+        <div class="skills-grid">
+          <div class="skill-card">
+            <h3>Frontend</h3>
+            <p>JavaScript (ES6+), HTML5, CSS3, Canvas API, SVG-спрайты, Service Worker, PWA, IndexedDB</p>
+          </div>
+          <div class="skill-card">
+            <h3>Инструменты</h3>
+            <p>Git, GitHub Pages, Vite (по необходимости), DevTools, Lighthouse, Яндекс.Метрика</p>
+          </div>
+          <div class="skill-card">
+            <h3>Дизайн</h3>
+            <p>Figma, инфографика для маркетплейсов, прототипирование, UI-токены, адаптив</p>
+          </div>
+          <div class="skill-card">
+            <h3>Backend (базово)</h3>
+            <p>Node.js, Express, MongoDB, Telegram Bot API (aiogram/telegraf)</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORK -->
+    <section id="work" class="section">
+      <div class="container">
+        <p class="kicker">Проекты</p>
+        <h2>Кейсы и демо</h2>
+
+        <!-- Флагман -->
+        <article class="case case-hero">
+          <a href="cases/smart-gardener.html" class="case-link">
+            <div class="case-cover" style="background-image:url('assets/covers/smart-gardener.jpg')">
+              <span class="case-flag">Флагман</span>
+            </div>
+            <div class="case-body">
+              <div class="case-tags">
+                <span>PWA</span><span>Vanilla JS</span><span>Canvas</span><span>Офлайн</span>
+              </div>
+              <h3>Умный садовод</h3>
+              <p>
+                Планировщик дачного участка: 2D/3D схема, календарь фаз по регионам,
+                совместимость культур, сидераты и компаньоны, экспорт в постер и печать.
+                80+ ревизий, 62/62 selftest, офлайн 7/7.
+              </p>
+              <span class="case-more">Открыть кейс →</span>
+            </div>
+          </a>
+        </article>
+
+        <!-- Сетка остальных проектов -->
+        <div class="cases-grid">
+          <article class="case case-card">
+            <a href="cases/cafe-landing.html" class="case-link">
+              <div class="case-cover" style="background-image:url('assets/covers/cafe-landing.jpg')"></div>
+              <div class="case-body">
+                <div class="case-tags"><span>Лендинг</span><span>HTML/CSS/JS</span></div>
+                <h3>Лендинг кофейни</h3>
+                <p>Меню, форма брони, карта проезда. 1 день.</p>
+              </div>
+            </a>
+          </article>
+
+          <article class="case case-card">
+            <a href="cases/repair-calculator.html" class="case-link">
+              <div class="case-cover" style="background-image:url('assets/covers/repair-calculator.jpg')"></div>
+              <div class="case-body">
+                <div class="case-tags"><span>Веб-приложение</span><span>JS</span></div>
+                <h3>Калькулятор ремонта</h3>
+                <p>Смета в реальном времени, экспорт в PDF. 1–2 дня.</p>
+              </div>
+            </a>
+          </article>
+
+          <article class="case case-card">
+            <a href="cases/wb-cards.html" class="case-link">
+              <div class="case-cover" style="background-image:url('assets/covers/wb-cards.jpg')"></div>
+              <div class="case-body">
+                <div class="case-tags"><span>Инфографика</span><span>Figma</span></div>
+                <h3>Карточки WB/Ozon</h3>
+                <p>10 карточек с УТП и метриками. 1 день.</p>
+              </div>
+            </a>
+          </article>
+
+          <article class="case case-card">
+            <a href="cases/tg-booking-bot.html" class="case-link">
+              <div class="case-cover" style="background-image:url('assets/covers/tg-booking-bot.jpg')"></div>
+              <div class="case-body">
+                <div class="case-tags"><span>Telegram-бот</span><span>Node.js</span></div>
+                <h3>Бот записи клиентов</h3>
+                <p>Салон красоты: расписание, отмены, напоминания. 2 дня.</p>
+              </div>
+            </a>
+          </article>
+
+          <article class="case case-card">
+            <a href="cases/course-landing.html" class="case-link">
+              <div class="case-cover" style="background-image:url('assets/covers/course-landing.jpg')"></div>
+              <div class="case-body">
+                <div class="case-tags"><span>Лендинг</span><span>Продающий</span></div>
+                <h3>Лендинг онлайн-курса</h3>
+                <p>Видео, отзывы, интеграция оплаты. 1.5 дня.</p>
+              </div>
+            </a>
+          </article>
+
+          <article class="case case-card">
+            <a href="cases/habit-dashboard.html" class="case-link">
+              <div class="case-cover" style="background-image:url('assets/covers/habit-dashboard.jpg')"></div>
+              <div class="case-body">
+                <div class="case-tags"><span>Веб-приложение</span><span>localStorage</span></div>
+                <h3>Дашборд привычек</h3>
+                <p>Трекер с графиками и streak-ами. 2 дня.</p>
+              </div>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section section-dark">
+      <div class="container contact-inner">
+        <h2>Давайте работать вместе</h2>
+        <p class="lede">Открыт к проектам и долгосрочному сотрудничеству. Отвечаю в течение дня.</p>
+        <div class="contact-links">
+          <a class="btn btn-primary" href="https://t.me/your_username" target="_blank" rel="noopener">Telegram</a>
+          <a class="btn btn-ghost" href="mailto:your@email.com">E-mail</a>
+          <a class="btn btn-ghost" href="https://github.com/sgubanov99-glitch" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 Сергей Губанов</span>
+      <span>Сделано вручную · HTML + CSS</span>
+    </div>
+  </footer>
+</body>
+</html>
