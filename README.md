@@ -2,6 +2,10 @@
 
 Кейсы + живые демо. Сайт-портфолио: https://sgubanov99-glitch.github.io/portfolio/
 
+<!-- ВАЖНО: ссылки на кейсы и демо в README — абсолютные на GitHub Pages:
+     относительные пути GitHub открывает как код файла (blob/tree), а не как живую страницу.
+     Внутри самих страниц сайта (index.html, cases/*.html) ссылки остаются относительными. -->
+
 ![Умный садовод — обложка флагманского кейса](assets/covers/smart-gardener.jpg)
 
 ## Флагман
@@ -10,17 +14,17 @@
 схема 2D/3D, календарь фаз по регионам, совместимость культур, сидераты и компаньоны,
 цветник с непрерывным цветением, постер и печать, полный офлайн.
 Vanilla JS + Canvas/SVG + Service Worker · 80+ ревизий · selftest 62/62 · Lighthouse Performance 91, LCP 2.9s.
-[Кейс →](cases/smart-gardener.html)
+[Кейс →](https://sgubanov99-glitch.github.io/portfolio/cases/smart-gardener.html)
 
 ## Проекты
 
 | Проект | Демо | Кейс | Стек | Срок |
 |---|---|---|---|---|
-| Умный садовод (флагман) | [live](https://sgubanov99-glitch.github.io/smart-gardener/) | [кейс](cases/smart-gardener.html) | Vanilla JS, PWA, Canvas/SVG | 4 месяца |
-| Лендинг кофейни | [demo](demos/cafe-landing/) | [кейс](cases/cafe-landing.html) | HTML/CSS/JS | 1 день |
-| Калькулятор ремонта | [demo](demos/repair-calculator/) | [кейс](cases/repair-calculator.html) | JS | 1–2 дня |
-| Инфографика WB/Ozon | [галерея](demos/wb-cards/) | [кейс](cases/wb-cards.html) | Figma | 1 день |
-| TG-бот записи клиентов | [код](demos/tg-booking-bot/) | [кейс](cases/tg-booking-bot.html) | Node.js | 2 дня |
+| Умный садовод (флагман) | [live](https://sgubanov99-glitch.github.io/smart-gardener/) | [кейс](https://sgubanov99-glitch.github.io/portfolio/cases/smart-gardener.html) | Vanilla JS, PWA, Canvas/SVG | 4 месяца |
+| Лендинг кофейни | [demo](https://sgubanov99-glitch.github.io/portfolio/demos/cafe-landing/) | [кейс](https://sgubanov99-glitch.github.io/portfolio/cases/cafe-landing.html) | HTML/CSS/JS | 1 день |
+| Калькулятор ремонта | [demo](https://sgubanov99-glitch.github.io/portfolio/demos/repair-calculator/) | [кейс](https://sgubanov99-glitch.github.io/portfolio/cases/repair-calculator.html) | JS | 1–2 дня |
+| Инфографика WB/Ozon | [галерея](https://sgubanov99-glitch.github.io/portfolio/demos/wb-cards/) | [кейс](https://sgubanov99-glitch.github.io/portfolio/cases/wb-cards.html) | Figma | 1 день |
+| TG-бот записи клиентов | [код](https://github.com/sgubanov99-glitch/portfolio/tree/main/demos/tg-booking-bot) | [кейс](https://sgubanov99-glitch.github.io/portfolio/cases/tg-booking-bot.html) | Node.js | 2 дня |
 
 ## Стек и навыки
 
