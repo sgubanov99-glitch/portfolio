@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Умный садовод — кейс флагмана · Портфолио</title>
+  <meta name="description" content="PWA-планировщик дачного участка: 2D/3D схема, календарь фаз по регионам, совместимость, сидераты, компаньоны, цветник. Vanilla JS, офлайн, 80+ ревизий, 62/62 selftest." />
+  <meta property="og:title" content="Умный садовод — кейс флагмана" />
+  <meta property="og:description" content="PWA-планировщик дачного участка: схема 2D/3D, календарь, совместимость, цветник. Vanilla JS, офлайн, 80+ ревизий." />
+  <meta property="og:image" content="../assets/covers/smart-gardener.jpg" />
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Neucha&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/portfolio.css" />
+  <link rel="stylesheet" href="../css/case.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../" class="logo">
+        <span class="logo-mark">🌱</span>
+        <span class="logo-text">portfolio</span>
+      </a>
+      <nav class="nav">
+        <a href="../#about">Обо мне</a>
+        <a href="../#skills">Навыки</a>
+        <a href="../#work">Проекты</a>
+        <a href="../#contact">Контакты</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="case-page">
+    <article class="container case-article">
+      <a href="../#work" class="back">← Все проекты</a>
+
+      <div class="case-meta">
+        <div class="case-tags">
+          <span>PWA</span>
+          <span>Vanilla JS</span>
+          <span>Canvas / SVG</span>
+          <span>Офлайн</span>
+          <span>Флагман</span>
+        </div>
+        <time datetime="2026-12">Сентябрь — декабрь 2026</time>
+      </div>
+
+      <h1>Умный садовод</h1>
+      <p class="case-lead">
+        PWA-планировщик дачного участка: от пустой схемы до готового постера сезона.
+        Работает офлайн, грузится за 2.9 секунды, умещается в один репозиторий без фреймворков.
+      </p>
+
+      <figure class="case-hero-image">
+        <div class="placeholder">Обложка кейса 1200×675 — smart-gardener.jpg</div>
+      </figure>
+
+      <section>
+        <h2>Задача</h2>
+        <p>
+          Сделать единый инструмент садовода-любителя, который закрывает весь цикл сезона:
+          спланировать участок, подобрать культуры по региону и совместимости, вести календарь
+          фаз с учётом погоды, не потерять данные при плохом интернете на даче и в конце сезона
+          получить постер с итогами.
+        </p>
+        <p>
+          Жёсткие ограничения: никакой серверной части (хостинг только статический),
+          запуск с телефона в 3G-покрытии, первый вход за 15 минут до результата
+          (онбординг → демо-участок → первая задача в календаре).
+        </p>
+      </section>
+
+      <section>
+        <h2>Решение</h2>
+        <ul>
+          <li><strong>Архитектура без фреймворка.</strong> Vanilla JS + ES-модули, композиционный корень
+            <code>main.js</code> агрегирует ~35 модулей из папок <code>domain/</code>, <code>core/</code>,
+            <code>ui/</code>, <code>storage/</code>, <code>bot/</code>. Каждая фича — отдельный модуль
+            с явным контрактом (ctx-объект, набор публичных методов).</li>
+          <li><strong>Офлайн-first.</strong> Service Worker кэширует HTML, CSS, JS, шрифты, спрайты и арт;
+            IndexedDB + localStorage + автосохранение схемы с дебаунсом 5 с. Матрица офлайн-сценариев 7/7:
+            холодный старт, навигация, сохранение, экспорт постера, печать, открытка, книга отзывов.</li>
+          <li><strong>Схема 2D/3D.</strong> Canvas 2D для плана, изометрическая проекция с сортировкой
+            по глубине центра и полупрозрачными гранями теплицы (alpha 0.6). Drag-and-drop объектов,
+            snap к сетке, компас солнца.</li>
+          <li><strong>Региональная модель.</strong> 5 климатических регионов (Средняя полоса, Северо-Запад,
+            Урал, Сибирь, Юг) с окном заморозков и коэффициентом роста. Двусторонняя синхронизация
+            селекта в тулбаре и в модалке настроек.</li>
+          <li><strong>Фазовая машина и календарь.</strong> Длительности фаз масштабируются коэффициентом региона,
+            задачи генерируются на лету, учитывают погоду (засуха/дожди/холод) и ручной режим.</li>
+          <li><strong>Совместимость, компаньоны, сидераты.</strong> Матрица «хорошо/плохо/нейтрально»,
+            автоматические задачи посева/укоса сидератов, плашки с нормой высева, взаимное исключение
+            культура ⊕ сидерат на одной грядке.</li>
+          <li><strong>Цветник.</strong> Клумбы как отдельный тип объекта вне фазовой модели, блок аналитики
+            с полосой непрерывного цветения IV–X и подсказкой по месяцам-пробелам.</li>
+          <li><strong>Геймификация.</strong> 23 бейджа достижений со стикерами дизайнера (512×512 RGBA),
+            прогресс сезона, серия дней, цель дня, квест «Первая неделя», утренний брифинг, сезонные вехи.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Ключевые функции</h2>
+        <ul>
+          <li>2D/3D-схема участка с перетаскиванием объектов и компасом солнца</li>
+          <li>Каталог из 86 культур с поиском, карточками и топ-3 сортами по региону</li>
+          <li>Календарь фаз с задачами посадки/ухода/сбора и учетом погоды</li>
+          <li>Матрица совместимости и севооборота с визуальными предупреждениями</li>
+          <li>Компаньоны и сидераты с автоматическими задачами и нормами высева</li>
+          <li>Цветник: клумбы, непрерывное цветение, аналитика и статусы</li>
+          <li>Постер PNG, печать A4 листами, открытка недели с сезонными позами Цыпы</li>
+          <li>14 слайдов обучения, онбординг в три шага, демо-участок с цветником</li>
+          <li>Книга отзывов с версионированным согласием и режимом модератора</li>
+          <li>Яндекс.Метрика с целями (онбординг, геймификация, экспорт, книга)</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Стек</h2>
+        <p>
+          HTML5 · CSS3 · JavaScript (ES2022, native modules) · Canvas API · SVG-спрайты ·
+          Service Worker · IndexedDB · localStorage · Web Share API · Notification API ·
+          Vite (только для dev-сервера) · GitHub Pages · Яндекс.Метрика
+        </p>
+      </section>
+
+      <section>
+        <h2>Результаты</h2>
+        <div class="case-metrics">
+          <div><strong>80+</strong><span>ревизий за 4 месяца</span></div>
+          <div><strong>62/62</strong><span>самопроверка PASS</span></div>
+          <div><strong>91</strong><span>Lighthouse Performance</span></div>
+          <div><strong>2.9s</strong><span>LCP на 3G</span></div>
+          <div><strong>7/7</strong><span>офлайн-матрица</span></div>
+          <div><strong>23</strong><span>бейджа достижений</span></div>
+          <div><strong>86</strong><span>культур в каталоге</span></div>
+          <div><strong>5</strong><span>климатических регионов</span></div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Галерея</h2>
+        <div class="case-gallery">
+          <figure>
+            <div class="placeholder wide">2D-схема участка с грядками, теплицей, деревьями и клумбами</div>
+            <figcaption>Основной экран: схема 2D с сеткой, компасом и тулбаром региона</figcaption>
+          </figure>
+          <figure>
+            <div class="placeholder wide">3D-изометрия с полупрозрачной теплицей</div>
+            <figcaption>Изометрия: сортировка по глубине, объекты за теплицей читаются сквозь стекло</figcaption>
+          </figure>
+          <figure>
+            <div class="placeholder wide">Обзор сезона с колонками культур и задач</div>
+            <figcaption>Обзор: посаженные культуры, задачи на 7 дней, колонка цветов и декора</figcaption>
+          </figure>
+          <figure>
+            <div class="placeholder wide">Аналитика с блоком «Цветник» и достижениями</div>
+            <figcaption>Аналитика: KPI, полоса непрерывного цветения IV–X, статусы клумб</figcaption>
+          </figure>
+          <figure>
+            <div class="placeholder wide">Календарь фаз с задачами и погодой</div>
+            <figcaption>Календарь: задачи на день, погода, фильтр по объектам</figcaption>
+          </figure>
+          <figure>
+            <div class="placeholder wide">Постер PNG и печатная версия A4</div>
+            <figcaption>Экспорт: постер для соцсетей и печать на нескольких листах A4</figcaption>
+          </figure>
+          <figure>
+            <div class="placeholder wide">Мобильная шапка с сезонной пилюлей ревизии</div>
+            <figcaption>Мобильная раскладка: двухстрочная шапка, таб-бар, FAB-меню</figcaption>
+          </figure>
+          <figure>
+            <div class="placeholder wide">Попап нового достижения со стикером дизайнера</div>
+            <figcaption>Геймификация: бейдж с авторским стикером 512×512, очередь попапов</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section>
+        <h2>Что можно улучшить</h2>
+        <p>
+          Приложение сознательно построено без серверной части — это даёт простоту деплоя и
+          гарантированную работу офлайн, но ограничивает синхронизацию между устройствами и
+          серверную Книгу отзывов (пока сообщения хранятся локально).
+        </p>
+        <p>
+          Следующие шаги: бэкенд для синхронизации и модерации, нативные уведомления через FCM,
+          расширение набора регионов (Прибалтика, Средняя Азия, Дальний Восток), экспорт схемы
+          в DXF для ландшафтных дизайнеров, совместное редактирование участка семьёй.
+        </p>
+      </section>
+
+      <div class="case-actions">
+        <a class="btn btn-primary" href="https://sgubanov99-glitch.github.io/smart-gardener/" target="_blank" rel="noopener">Открыть демо</a>
+        <a class="btn btn-ghost" href="https://github.com/sgubanov99-glitch/smart-gardener" target="_blank" rel="noopener">Исходный код</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 Сергей Губанов</span>
+      <a href="../">← К списку проектов</a>
+    </div>
+  </footer>
+</body>
+</html>
