@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Кофейня «Пенка» — демо-лендинг · Портфолио</title>
+<meta name="description" content="Демо-лендинг кофейни: меню, о нас, отзывы, бронь столика. Один файл, без сборки, адаптив от 320px." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Prata&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --cream:#F6F1E7; --cream-2:#EFE7D8; --coffee:#3E2F23; --coffee-soft:#6B5847;
+  --caramel:#C98A4B; --caramel-dk:#A96F35; --line:rgba(62,47,35,.12);
+  --r:16px; --shadow:0 10px 30px rgba(62,47,35,.12);
+  --font:'Manrope',system-ui,sans-serif; --display:'Prata',serif;
+}
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--font);color:var(--coffee);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block} a{color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+.kicker{font-family:var(--font);font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--caramel-dk);margin:0 0 10px}
+h1,h2{font-family:var(--display);font-weight:400;margin:0 0 16px;letter-spacing:.01em}
+h1{font-size:clamp(34px,5.4vw,58px);line-height:1.08}
+h2{font-size:clamp(26px,3.6vw,40px)}
+.sec{padding:84px 0}
+.sec-alt{background:var(--cream-2)}
+.sec-dark{background:var(--coffee);color:var(--cream)}
+.sec-dark .kicker{color:var(--caramel)}
+/* шапка */
+.hd{position:sticky;top:0;z-index:20;background:rgba(246,241,231,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .2s,box-shadow .2s}
+.hd.scrolled{border-color:var(--line);box-shadow:0 6px 20px rgba(62,47,35,.08)}
+.hd-in{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.logo{display:inline-flex;align-items:center;gap:10px;font-family:var(--display);font-size:22px;text-decoration:none}
+.logo svg{width:26px;height:26px;stroke:var(--caramel-dk);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nav{display:flex;gap:26px}
+.nav a{text-decoration:none;font-weight:600;font-size:15px;color:var(--coffee-soft);transition:color .15s}
+.nav a:hover{color:var(--caramel-dk)}
+.burger{display:none;width:44px;height:44px;border:1px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.burger span{display:block;width:20px;height:2px;background:var(--coffee);border-radius:2px;transition:transform .2s,opacity .2s}
+.hd.open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hd.open .burger span:nth-child(2){opacity:0}
+.hd.open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+/* герой */
+.hero{padding:64px 0 0;overflow:hidden}
+.hero-in{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;padding-bottom:56px}
+.sub{font-size:17px;color:var(--coffee-soft);max-width:460px;margin:0 0 28px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:36px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:14px 26px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .15s,box-shadow .15s,background .15s}
+.btn-main{background:var(--caramel);color:#fff;box-shadow:var(--shadow)}
+.btn-main:hover{background:var(--caramel-dk);transform:translateY(-1px)}
+.btn-ghost{border-color:var(--line);background:#fff;color:var(--coffee)}
+.btn-ghost:hover{border-color:var(--caramel);color:var(--caramel-dk)}
+.facts{display:flex;gap:32px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+.facts li{font-size:13px;color:var(--coffee-soft)}
+.facts b{display:block;font-family:var(--display);font-size:30px;color:var(--coffee);line-height:1.1}
+/* CSS-арт: чашка с паром */
+.hero-art{position:relative;display:flex;align-items:center;justify-content:center;min-height:320px}
+.cup{position:relative;width:220px;height:170px}
+.cup-body{position:absolute;inset:20px 0 0;background:linear-gradient(180deg,#fff, #E8DCC8);border-radius:14px 14px 90px 90px;box-shadow:var(--shadow)}
+.cup-body::before{content:"";position:absolute;left:14px;right:14px;top:10px;height:26px;border-radius:50%;background:radial-gradient(60% 100% at 50% 0,#8A5F3C,#5C3E28 70%)}
+.cup-handle{position:absolute;right:-42px;top:52px;width:64px;height:74px;border:14px solid #fff;border-left-color:transparent;border-radius:50%;box-shadow:var(--shadow)}
+.steam{position:absolute;top:-34px;width:8px;height:44px;border-radius:8px;background:rgba(62,47,35,.18);filter:blur(3px);animation:steam 2.6s ease-in-out infinite}
+.s1{left:64px}.s2{left:104px;animation-delay:.5s}.s3{left:144px;animation-delay:1s}
+@keyframes steam{0%{transform:translateY(6px) scaleY(.7);opacity:0}40%{opacity:.7}100%{transform:translateY(-16px) scaleY(1.15);opacity:0}}
+/* бегущая строка */
+.ticker{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff;overflow:hidden}
+.ticker-in{display:flex;width:max-content;animation:tick 26s linear infinite}
+.ticker span{padding:12px 0;font-weight:600;font-size:14px;letter-spacing:.06em;color:var(--coffee-soft);white-space:nowrap}
+@keyframes tick{to{transform:translateX(-50%)}}
+/* меню */
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+.m-card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:8px;transition:transform .2s,box-shadow .2s}
+.m-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.m-ph{aspect-ratio:4/3;border-radius:12px;background:
+  radial-gradient(70% 90% at 30% 20%, rgba(255,255,255,.5), transparent 60%),
+  linear-gradient(135deg,var(--a),var(--b))}
+.m-card h3{margin:6px 0 0;font-size:18px}
+.m-card p{margin:0;font-size:14px;color:var(--coffee-soft);flex:1}
+.m-card b{font-size:16px;color:var(--caramel-dk)}
+/* о нас */
+.about-in{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:start}
+.about-in p{color:var(--coffee-soft);margin:0 0 14px}
+.num-list{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.num-list li{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;display:flex;gap:16px;align-items:baseline}
+.num-list b{font-family:var(--display);font-size:30px;color:var(--caramel-dk);min-width:74px}
+/* отзывы */
+.rev-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+.r-card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px;display:flex;flex-direction:column;gap:12px}
+.r-card p{margin:0;font-size:15px;color:var(--coffee-soft)}
+.r-who{display:flex;align-items:center;gap:12px;font-weight:700;font-size:14px}
+.r-ava{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--a),var(--b));flex:none}
+.r-stars{color:var(--caramel);letter-spacing:2px;font-size:14px}
+/* контакты + форма */
+.con-in{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.con-info p{color:rgba(246,241,231,.75);margin:0 0 10px}
+.con-info b{color:var(--cream)}
+.form{display:grid;gap:14px;background:rgba(255,255,255,.06);border:1px solid rgba(246,241,231,.18);border-radius:var(--r);padding:26px}
+.form label{font-size:13px;font-weight:600;color:rgba(246,241,231,.8);display:grid;gap:6px}
+.form input,.form textarea{font:inherit;color:var(--cream);background:rgba(255,255,255,.08);border:1px solid rgba(246,241,231,.22);border-radius:10px;padding:12px 14px;outline:none;transition:border-color .15s}
+.form input:focus,.form textarea:focus{border-color:var(--caramel)}
+.form input.err,.form textarea.err{border-color:#E08A7A}
+.form .btn-main{width:100%}
+.form-ok{margin:0;font-weight:700;color:#BFE3A6}
+.form-hint{margin:0;font-size:12px;color:rgba(246,241,231,.55)}
+/* футер */
+.ft{padding:28px 0;border-top:1px solid var(--line);font-size:13px;color:var(--coffee-soft)}
+.ft-in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+/* появление при скролле */
+.rev{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.rev.on{opacity:1;transform:none}
+/* адаптив */
+@media (max-width:860px){
+  .hero-in,.about-in,.con-in{grid-template-columns:1fr;gap:32px}
+  .hero-art{min-height:240px;order:-1}
+  .cup{transform:scale(.85)}
+  .nav{position:fixed;inset:64px 0 auto 0;background:var(--cream);flex-direction:column;gap:0;padding:12px 20px 20px;border-bottom:1px solid var(--line);box-shadow:var(--shadow);transform:translateY(-120%);transition:transform .25s;z-index:19}
+  .nav a{padding:12px 0;font-size:17px}
+  .hd.open .nav{transform:none}
+  .burger{display:flex}
+  .sec{padding:60px 0}
+}
+</style>
+</head>
+<body>
+<header class="hd" id="hd">
+  <div class="wrap hd-in">
+    <a class="logo" href="#top" aria-label="Кофейня Пенка, наверх">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9z"/><path d="M16 10h2.5a3 3 0 0 1 0 6H16"/><path d="M7 5c0 1-.8 1.2-.8 2.2M11 4.6c0 1-.8 1.2-.8 2.2"/></svg>
+      Пенка
+    </a>
+    <nav class="nav" id="nav">
+      <a href="#menu">Меню</a><a href="#about">О нас</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-in">
+      <div class="hero-txt">
+        <p class="kicker">Спешелти-кофейня · Санкт-Петербург</p>
+        <h1>Кофе, ради которого хочется проснуться</h1>
+        <p class="sub">Обжариваем зерно сами каждую неделю, печём десерты по утрам и запоминаем имена гостей — вместе с их обычным заказом.</p>
+        <div class="cta">
+          <a class="btn btn-main" href="#menu">Смотреть меню</a>
+          <a class="btn btn-ghost" href="#contacts">Забронировать стол</a>
+        </div>
+        <ul class="facts">
+          <li><b>4.9</b>рейтинг на картах</li>
+          <li><b>12</b>сортов зерна</li>
+          <li><b>07:30</b>открываемся</li>
+        </ul>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="cup"><div class="steam s1"></div><div class="steam s2"></div><div class="steam s3"></div><div class="cup-body"></div><div class="cup-handle"></div></div>
+      </div>
+    </div>
+    <div class="ticker" aria-hidden="true"><div class="ticker-in">
+      <span>свежая обжарка · десерты · завтраки до 12:00 · альтернатива · зерно с собой · лекторий по субботам ·&nbsp;</span>
+      <span>свежая обжарка · десерты · завтраки до 12:00 · альтернатива · зерно с собой · лекторий по субботам ·&nbsp;</span>
+    </div></div>
+  </section>
+
+  <section id="menu" class="sec">
+    <div class="wrap">
+      <p class="kicker rev">Меню</p>
+      <h2 class="rev">Шесть причин вернуться</h2>
+      <div class="menu-grid">
+        <article class="m-card rev"><div class="m-ph" style="--a:#8A5F3C;--b:#C98A4B"></div><h3>Флэт уайт</h3><p>Двойной ристретто и шёлковое молоко. Плотный, без горечи.</p><b>290 ₽</b></article>
+        <article class="m-card rev"><div class="m-ph" style="--a:#5C3E28;--b:#8A5F3C"></div><h3>Раф «Лаванда»</h3><p>Сливочный, с сиропом собственной варки из крымской лаванды.</p><b>340 ₽</b></article>
+        <article class="m-card rev"><div class="m-ph" style="--a:#C98A4B;--b:#E4C08A"></div><h3>Воронка V60</h3><p>Эфиопия Иргачефф, ноты бергамота и персика. Раскрываем при вас.</p><b>320 ₽</b></article>
+        <article class="m-card rev"><div class="m-ph" style="--a:#7A4E2E;--b:#B5764A"></div><h3>Круассан с миндалём</h3><p>Слоёный, утренней выпечки, с франжипаном и лепестками.</p><b>260 ₽</b></article>
+        <article class="m-card rev"><div class="m-ph" style="--a:#9C6B3F;--b:#D9B27C"></div><h3>Сырники со сметаной</h3><p>Из фермерского творога, с домашним вареньем из еловицы.</p><b>380 ₽</b></article>
+        <article class="m-card rev"><div class="m-ph" style="--a:#4A3423;--b:#7A5A3A"></div><h3>Какао на облепихе</h3><p>Густое, на бельгийском шоколаде, с маслом облепихи и мёдом.</p><b>310 ₽</b></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="sec sec-alt">
+    <div class="wrap about-in">
+      <div class="rev">
+        <p class="kicker">О нас</p>
+        <h2>Маленькая кофейня с большим характером</h2>
+        <p>«Пенка» открылась в 2024-м в парадной доходного дома на Петроградке. У нас один эспрессо-бар, шесть столов и правило: гость не должен ждать напиток дольше семи минут.</p>
+        <p>Зерно берём у трёх обжарщиков и обжариваем сами на 5-килограммовом ростере. Десерты печём утром — то, не продали до закрытия, отдаём в фонд «Ночлежка».</p>
+      </div>
+      <ul class="num-list">
+        <li class="rev"><b>2024</b><span>год открытия и первая тысяча гостей за месяц</span></li>
+        <li class="rev"><b>5 кг</b><span>своя обжарка каждую неделю, профили открыты на сайте</span></li>
+        <li class="rev"><b>7 мин</b><span>максимальное время ожидания напитка в пик</span></li>
+        <li class="rev"><b>68%</b><span>гостей возвращаются в течение недели</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="reviews" class="sec">
+    <div class="wrap">
+      <p class="kicker rev">Отзывы</p>
+      <h2 class="rev">Говорят гости</h2>
+      <div class="rev-grid">
+        <article class="r-card rev"><div class="r-stars" aria-label="Оценка 5 из 5">★★★★★</div><p>Лучший флэт уайт на Петроградке. Бариста помнит, что я без сахара, — и это подкупает окончательно.</p><div class="r-who"><span class="r-ava" style="--a:#C98A4B;--b:#E4C08A"></span>Мария, гостья 2 года</div></article>
+        <article class="r-card rev"><div class="r-stars" aria-label="Оценка 5 из 5">★★★★★</div><p>Пришёл с ноутбуком на час, остался до закрытия: розетки везде, Wi-Fi летает, никто не косо смотрит.</p><div class="r-who"><span class="r-ava" style="--a:#8A5F3C;--b:#B5764A"></span>Дмитрий, фрилансер</div></article>
+        <article class="r-card rev"><div class="r-stars" aria-label="Оценка 5 из 5">★★★★★</div><p>Сырники со сметаной — причина, по которой я просыпаюсь в субботу. Ради них и кофе не нужен (но беру).</p><div class="r-who"><span class="r-ava" style="--a:#5C3E28;--b:#9C6B3F"></span>Анна, соседка дома</div></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacts" class="sec sec-dark">
+    <div class="wrap con-in">
+      <div class="con-info rev">
+        <p class="kicker">Контакты</p>
+        <h2>Заходите на чашку</h2>
+        <p><b>Адрес:</b> Санкт-Петербург, ул. Полозова, 14 (вход со двора, ищите вывеску-чашку).</p>
+        <p><b>Часы:</b> пн–пт 07:30–21:00, сб–вс 09:00–22:00.</p>
+        <p><b>Телефон:</b> +7 (999) 000-00-00 · <b>почта:</b> hello@penka.coffee</p>
+        <p>Столики у окна бронируем на компании до 4 человек; для лектория по субботам — весь зал.</p>
+      </div>
+      <form class="form rev" id="bookForm" novalidate>
+        <label>Имя<input name="name" type="text" placeholder="Как к вам обращаться?" required /></label>
+        <label>Телефон<input name="phone" type="tel" placeholder="+7 (___) ___-__-__" required /></label>
+        <label>Комментарий<textarea name="comment" rows="3" placeholder="Дата, время, сколько гостей"></textarea></label>
+        <button class="btn btn-main" type="submit">Отправить заявку</button>
+        <p class="form-ok" id="formOk" hidden>Спасибо! Перезвоним в течение 15 минут и подтвердим бронь.</p>
+        <p class="form-hint">Демо-форма: данные не отправляются на сервер. В боевой версии подключается Telegram-бот или CRM.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="ft">
+  <div class="wrap ft-in">
+    <span>© 2026 Кофейня «Пенка» · демо-проект портфолио</span>
+    <span>Сверстано вручную: HTML + CSS + vanilla JS, один файл</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var hd = document.getElementById('hd'), burger = document.getElementById('burger'), nav = document.getElementById('nav');
+  burger.addEventListener('click', function(){
+    var open = hd.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  nav.addEventListener('click', function(e){ if (e.target.tagName === 'A') hd.classList.remove('open'); });
+  window.addEventListener('scroll', function(){ hd.classList.toggle('scrolled', window.scrollY > 8); }, { passive:true });
+  // появление блоков при скролле
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(es){ es.forEach(function(en){ if (en.isIntersecting){ en.target.classList.add('on'); io.unobserve(en.target); } }); }, { threshold:.15 });
+    document.querySelectorAll('.rev').forEach(function(el){ io.observe(el); });
+  } else { document.querySelectorAll('.rev').forEach(function(el){ el.classList.add('on'); }); }
+  // демо-форма брони с валидацией
+  var form = document.getElementById('bookForm'), ok = document.getElementById('formOk');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var bad = false;
+    ['name','phone'].forEach(function(n){
+      var f = form.elements[n], v = (f.value || '').trim();
+      var good = n === 'name' ? v.length >= 2 : v.replace(/\D/g,'').length >= 10;
+      f.classList.toggle('err', !good); if (!good) bad = true;
+    });
+    if (bad) return;
+    ok.hidden = false; form.reset();
+    setTimeout(function(){ ok.hidden = true; }, 6000);
+  });
+})();
+</script>
+</body>
+</html>
