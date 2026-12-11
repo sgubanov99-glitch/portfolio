@@ -116,3 +116,23 @@
   font-size: 20px;
 }
 .placeholder.wide { aspect-ratio: 16 / 10; }
+
+/* --- Портретные кадры галереи: не растягивать до ширины широкоформатных --- */
+.case-gallery figure.shot-narrow { text-align: center; }          /* подпись по центру под узким кадром */
+.case-gallery figure.shot-narrow img {
+  width: auto;              /* отмена базового width:100% */
+  max-width: 100%;          /* но не шире колонки на узких экранах */
+  height: auto;
+  display: inline-block;
+  margin: 0 auto;
+}
+.case-gallery figure.shot-poster img { max-width: 720px; }         /* постер: чуть уже колонки, без апскейла */
+.case-gallery figure.shot-mobile img {
+  max-width: 340px;                                                /* мобильный: ширина смартфона */
+  border-radius: 24px;                                             /* скругление корпуса */
+  box-shadow: 0 12px 32px rgba(42,45,37,.16);                      /* лёгкая тень «устройства» */
+}
+@media (max-width: 520px) {
+  .case-gallery figure.shot-poster img { max-width: 100%; }
+  .case-gallery figure.shot-mobile img { max-width: min(340px, 86vw); }
+}
