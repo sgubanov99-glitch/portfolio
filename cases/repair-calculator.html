@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Калькулятор ремонта — кейс · Портфолио</title>
+<meta name="description" content="Кейс: калькулятор стоимости ремонта за 1,5 дня — модель весов работ, живой пересчёт, печатная смета, черновик в localStorage. Vanilla JS, один файл." />
+<meta property="og:title" content="Калькулятор ремонта — кейс" />
+<meta property="og:description" content="Калькулятор сметы ремонта: живой пересчёт, разбивка по работам, печатная версия. Один файл, vanilla JS." />
+<meta property="og:image" content="../assets/covers/repair-calculator.jpg" />
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Neucha&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../css/portfolio.css" />
+<link rel="stylesheet" href="../css/case.css" />
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="../" class="logo"><span class="logo-mark">🌱</span><span class="logo-text">portfolio</span></a>
+    <nav class="nav"><a href="../#about">Обо мне</a><a href="../#skills">Навыки</a><a href="../#work">Проекты</a><a href="../#contact">Контакты</a></nav>
+  </div>
+</header>
+
+<main class="case-page">
+  <article class="container case-article">
+    <a href="../#work" class="back">← Все проекты</a>
+    <div class="case-meta">
+      <div class="case-tags"><span>Веб-приложение</span><span>Vanilla JS</span><span>Печать</span><span>1,5 дня</span></div>
+      <time datetime="2026-12">Декабрь 2026</time>
+    </div>
+    <h1>Калькулятор ремонта «Смета·про»</h1>
+    <p class="case-lead">Инструмент предварительной оценки ремонта: параметры объекта превращаются в смету с разбивкой, сроком и запасом — пересчёт на каждое действие пользователя.</p>
+    <figure class="case-hero-image"><div class="placeholder">Обложка кейса 1200×675 — repair-calculator.jpg</div></figure>
+
+    <section>
+      <h2>Задача</h2>
+      <p>Концепт-проект: калькулятор для сайта ремонтной бригады. Клиент хочет видеть вилку стоимости до звона бригады: площадь, класс ремонта, состав работ → понятная смета с разбивкой и сроком. Ограничения типового заказа: статический хостинг без бэкенда, срок полтора дня, смета должна печататься и сохраняться между визитами.</p>
+    </section>
+
+    <section>
+      <h2>Решение</h2>
+      <ul>
+        <li><strong>Модель весов работ.</strong> У каждой из 8 категорий — доля в трудозатратах и материалах; снятие галочки пропорционально уменьшает смету, высота потолка масштабирует стеновые категории коэффициентом h/2,7.</li>
+        <li><strong>Живой пересчёт.</strong> Единая функция <code>calc(state)</code> без побочных эффектов: любой input/change пересчитывает смету, бары разбивки и срок за &lt;16 мс — интерфейс не «моргает».</li>
+        <li><strong>Печатная смета.</strong> Отдельный print-лист с таблицей категорий, параметрами и датой; print-CSS скрывает всё остальное — клиент уносит смету на бумаге или в PDF из диалога печати.</li>
+        <li><strong>Черновик в localStorage.</strong> Кнопка «Сохранить» пишет состояние формы, при возврате пользователь видит свою смету; «Сброс» чистит хранилище.</li>
+        <li><strong>Доступность и адаптив.</strong> Radiogroup с <code>aria-label</code>, sticky-смета с <code>aria-live</code>, подсветка выбора через <code>:has()</code>, одноколоночная раскладка от 860px.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Стек</h2>
+      <p>HTML5 · CSS3 (grid, sticky, :has, print-медиа) · vanilla JavaScript (ES2019-совместимый, без сборщиков) · localStorage · window.print · Google Fonts (Manrope)</p>
+    </section>
+
+    <section>
+      <h2>Результаты</h2>
+      <div class="case-metrics">
+        <div><strong>1,5 дня</strong><span>от брифа до деплоя</span></div>
+        <div><strong>~45 КБ</strong><span>вес страницы целиком</span></div>
+        <div><strong>&lt;16 мс</strong><span>пересчёт сметы</span></div>
+        <div><strong>99</strong><span>Lighthouse Performance</span></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Галерея</h2>
+      <div class="case-gallery">
+        <figure><div class="placeholder wide">Форма параметров: площадь, класс ремонта, регион</div><figcaption>Форма: ползунок площади, карточки класса ремонта, селекты региона и материалов</figcaption></figure>
+        <figure><div class="placeholder wide">Sticky-смета с барами разбивки по категориям</div><figcaption>Смета: работы, материалы, допы, запас, итого и бары долей категорий</figcaption></figure>
+        <figure><div class="placeholder wide">Печатная версия сметы таблицей</div><figcaption>Печать: таблица категорий с параметрами объекта и датой расчёта</figcaption></figure>
+        <figure class="shot-narrow shot-mobile"><div class="placeholder wide" style="max-width:340px;margin:0 auto">Мобильная раскладка в одну колонку</div><figcaption>Мобильный вид: форма и смета стеком, бары сжаты без потери читаемости</figcaption></figure>
+      </div>
+    </section>
+
+    <section>
+      <h2>Что можно улучшить</h2>
+      <p>Подключить реальные прайсы поставщиков материалов с обновлением ставок; экспорт в PDF через jsPDF вместо диалога печати; multisegment-объект (комнаты с разными параметрами) с суммированием; отправка сметы в CRM бригады через форму; учёт инфляционной индексации ставок по году.</p>
+    </section>
+
+    <div class="case-actions">
+      <a class="btn btn-primary" href="https://sgubanov99-glitch.github.io/portfolio/demos/repair-calculator/" target="_blank" rel="noopener">Открыть демо</a>
+      <a class="btn btn-ghost" href="https://github.com/sgubanov99-glitch/portfolio/tree/main/demos/repair-calculator" target="_blank" rel="noopener">Исходный код</a>
+    </div>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner"><span>© 2026 Сергей Губанов</span><a href="../">← К списку проектов</a></div>
+</footer>
+</body>
+</html>
