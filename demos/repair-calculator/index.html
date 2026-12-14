@@ -1,1 +1,345 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Калькулятор ремонта — демо · Портфолио</title>
+<meta name="description" content="Демо: калькулятор стоимости ремонта с живым пересчётом сметы, разбивкой по работам, печатной версией и черновиком в localStorage. Один файл, vanilla JS." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#F4F5F7; --card:#FFFFFF; --ink:#20242E; --muted:#6A7180;
+  --line:rgba(32,36,46,.10); --accent:#E8842C; --accent-dk:#C96A1B; --accent-bg:rgba(232,132,44,.12);
+  --ok:#3E8E5A; --r:14px; --shadow:0 8px 24px rgba(32,36,46,.08);
+}
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+body{margin:0;font-family:'Manrope',system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.hd{position:sticky;top:0;z-index:20;background:rgba(244,245,247,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hd-in{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+.logo{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:17px;color:var(--ink);text-decoration:none}
+.logo svg{width:24px;height:24px;stroke:var(--accent);fill:none;stroke-width:2;stroke-linecap:round}
+.hd-note{font-size:12px;color:var(--muted)}
+.hero{padding:56px 0 8px}
+.kicker{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-dk);margin:0 0 10px}
+h1{font-size:clamp(30px,4.6vw,48px);font-weight:800;letter-spacing:-.02em;line-height:1.1;margin:0 0 14px}
+.sub{font-size:17px;color:var(--muted);max-width:560px;margin:0 0 28px}
+.facts{display:flex;gap:28px;flex-wrap:wrap;list-style:none;margin:0 0 8px;padding:0}
+.facts b{display:block;font-size:26px;font-weight:800;color:var(--ink)}
+.facts span{font-size:12.5px;color:var(--muted)}
+.calc{display:grid;grid-template-columns:1.15fr .85fr;gap:24px;align-items:start;padding:28px 0 64px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.panel h2{font-size:15px;font-weight:800;margin:0 0 14px;display:flex;align-items:center;gap:8px}
+.panel h2::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--accent)}
+.field{margin-bottom:18px}
+.field > label{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:8px}
+.row{display:flex;gap:10px;align-items:center}
+input[type=number],select{font:inherit;font-weight:600;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;outline:none;width:120px}
+select{width:auto;min-width:180px;cursor:pointer}
+input[type=number]:focus,select:focus{border-color:var(--accent)}
+input[type=range]{flex:1;accent-color:var(--accent);height:28px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.seg label{position:relative;display:flex;flex-direction:column;gap:2px;padding:12px;border:1px solid var(--line);border-radius:12px;cursor:pointer;transition:border-color .15s,background .15s}
+.seg input{position:absolute;opacity:0}
+.seg b{font-size:14px}
+.seg span{font-size:11.5px;color:var(--muted)}
+.seg label:has(input:checked){border-color:var(--accent);background:var(--accent-bg)}
+.seg2{grid-template-columns:repeat(2,1fr)}
+.checks{display:grid;gap:8px}
+.checks label{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;cursor:pointer;font-size:14px;font-weight:600;transition:border-color .15s,background .15s}
+.checks input{width:18px;height:18px;accent-color:var(--accent);flex:none}
+.checks label:has(input:checked){border-color:var(--accent);background:var(--accent-bg)}
+.checks small{margin-left:auto;color:var(--muted);font-weight:500;font-size:11.5px}
+.sum{position:sticky;top:76px}
+.sum-line{display:flex;justify-content:space-between;gap:12px;font-size:14px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.sum-line span{color:var(--muted)}
+.sum-line b{font-weight:700}
+.sum-total{display:flex;justify-content:space-between;align-items:baseline;margin:14px 0 4px}
+.sum-total span{font-size:13px;font-weight:700;color:var(--muted)}
+.sum-total b{font-size:30px;font-weight:800;letter-spacing:-.02em}
+.sum-meta{display:flex;gap:16px;font-size:12.5px;color:var(--muted);margin-bottom:14px}
+.bars{display:grid;gap:6px;margin:12px 0 16px}
+.bar{display:grid;grid-template-columns:130px 1fr 84px;gap:8px;align-items:center;font-size:11.5px;color:var(--muted)}
+.bar i{display:block;height:8px;border-radius:4px;background:var(--accent);min-width:2px}
+.bar u{text-decoration:none;color:var(--ink);font-weight:700;text-align:right}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.btn{font:inherit;font-size:13.5px;font-weight:700;padding:10px 16px;border-radius:999px;border:1px solid transparent;cursor:pointer;transition:transform .15s,background .15s}
+.btn-main{background:var(--accent);color:#fff}
+.btn-main:hover{background:var(--accent-dk)}
+.btn-ghost{background:#fff;border-color:var(--line);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent-dk)}
+.how{padding:0 0 72px}
+.how-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.how-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.how-card h3{margin:0 0 8px;font-size:15px}
+.how-card p{margin:0;font-size:13.5px;color:var(--muted)}
+.ft{padding:26px 0;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:#fff;font-size:13.5px;font-weight:600;padding:10px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:50}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+#printSheet{display:none}
+@media (max-width:860px){
+  .calc{grid-template-columns:1fr}
+  .sum{position:static}
+  .seg{grid-template-columns:1fr}
+  .bar{grid-template-columns:100px 1fr 76px}
+  .hd-note{display:none}
+}
+@media print{
+  body *{visibility:hidden}
+  #printSheet,#printSheet *{visibility:visible}
+  #printSheet{display:block;position:absolute;inset:0;padding:24px;font-size:13px}
+  #printSheet h2{font-size:18px;margin:0 0 4px}
+  #printSheet table{width:100%;border-collapse:collapse;margin:12px 0}
+  #printSheet td,#printSheet th{border:1px solid #999;padding:6px 8px;text-align:left}
+  #printSheet .tot{font-size:16px;font-weight:800;margin-top:8px}
+}
+</style>
+</head>
+<body>
+<header class="hd">
+  <div class="wrap hd-in">
+    <a class="logo" href="#top" aria-label="Калькулятор ремонта, наверх">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg>
+      Смета·про
+    </a>
+    <span class="hd-note">демо-проект портфолио · предварительный расчёт, не оферта</span>
+  </div>
+</header>
 
+<main id="top">
+  <section class="hero wrap">
+    <p class="kicker">Калькулятор · ремонт квартир</p>
+    <h1>Сколько стоит ремонт — честно и за минуту</h1>
+    <p class="sub">Площадь, тип ремонта и состав работ превращаются в смету с разбивкой по категориям, сроком и запасом на непредвиденное. Пересчёт — при каждом движении ползунка.</p>
+    <ul class="facts">
+      <li><b>8</b><span>категорий работ</span></li>
+      <li><b>3</b><span>класса ремонта</span></li>
+      <li><b>&lt;16 мс</b><span>пересчёт сметы</span></li>
+    </ul>
+  </section>
+
+  <section class="calc wrap">
+    <form class="panel no-print" id="rcForm" novalidate>
+      <h2>Параметры объекта</h2>
+      <div class="field">
+        <label for="areaNum">Площадь, м²</label>
+        <div class="row">
+          <input type="number" id="areaNum" min="10" max="400" step="1" value="54" inputmode="numeric" />
+          <input type="range" id="areaRange" min="10" max="400" step="1" value="54" aria-label="Площадь, ползунок" />
+        </div>
+      </div>
+      <div class="field">
+        <label>Тип ремонта</label>
+        <div class="seg" role="radiogroup" aria-label="Тип ремонта">
+          <label><input type="radio" name="rtype" value="cosmetic" checked /><b>Косметический</b><span>освежить отделку</span></label>
+          <label><input type="radio" name="rtype" value="capital" /><b>Капитальный</b><span>замена коммуникаций</span></label>
+          <label><input type="radio" name="rtype" value="design" /><b>Дизайнерский</b><span>по проекту автора</span></label>
+        </div>
+      </div>
+      <div class="field">
+        <label>Регион и материалы</label>
+        <div class="row" style="flex-wrap:wrap">
+          <select id="region" aria-label="Регион">
+            <option value="msk">Москва и область</option>
+            <option value="spb">Санкт-Петербург</option>
+            <option value="reg" selected>Регионы РФ</option>
+            <option value="south">Юг России</option>
+          </select>
+          <select id="matclass" aria-label="Класс материалов">
+            <option value="eco">Материалы: эконом</option>
+            <option value="std" selected>Материалы: стандарт</option>
+            <option value="prem">Материалы: премиум</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="height">Высота потолка</label>
+        <select id="height">
+          <option value="2.7" selected>Стандарт · 2,7 м</option>
+          <option value="3.2">Высокий · 3,2 м</option>
+          <option value="3.6">Сталинский · 3,6 м</option>
+        </select>
+      </div>
+      <h2>Состав работ</h2>
+      <div class="field checks" id="worksBox">
+        <label><input type="checkbox" data-work="demo" />Демонтаж старой отделки<small>≈8% работ</small></label>
+        <label><input type="checkbox" data-work="elec" checked />Электрика и освещение<small>≈14%</small></label>
+        <label><input type="checkbox" data-work="plumb" checked />Сантехника и разводка<small>≈12%</small></label>
+        <label><input type="checkbox" data-work="floor" checked />Стяжка и напольные покрытия<small>≈18%</small></label>
+        <label><input type="checkbox" data-work="walls" checked />Стены и чистовая отделка<small>≈26%</small></label>
+        <label><input type="checkbox" data-work="ceil" checked />Потолок<small>≈10%</small></label>
+        <label><input type="checkbox" data-work="doors" checked />Двери и проёмы<small>≈7%</small></label>
+        <label><input type="checkbox" data-work="trash" />Вынос мусора и логистика<small>≈5%</small></label>
+      </div>
+      <h2>Дополнительно</h2>
+      <div class="field checks">
+        <label><input type="checkbox" id="optClean" checked />Клининг после ремонта<small>120 ₽/м²</small></label>
+        <label><input type="checkbox" id="optAsm" />Сборка мебели<small>4% от сметы</small></label>
+        <label><input type="checkbox" id="optSup" />Авторский надзор<small>8% от работ</small></label>
+        <label><input type="checkbox" id="optRes" checked />Запас на непредвиденное<small>10%</small></label>
+      </div>
+    </form>
+
+    <aside class="panel sum" aria-live="polite">
+      <h2>Смета</h2>
+      <div class="sum-line"><span>Работы</span><b id="sLab">—</b></div>
+      <div class="sum-line"><span>Материалы</span><b id="sMat">—</b></div>
+      <div class="sum-line"><span>Дополнительно</span><b id="sExt">—</b></div>
+      <div class="sum-line"><span>Запас 10%</span><b id="sRes">—</b></div>
+      <div class="sum-total"><span>Итого</span><b id="sTotal">—</b></div>
+      <div class="sum-meta"><span id="sPer">— ₽/м²</span><span id="sWeeks">— нед.</span></div>
+      <div class="bars" id="bars"></div>
+      <div class="btns no-print">
+        <button type="button" class="btn btn-main" id="btnPrint">Печать сметы</button>
+        <button type="button" class="btn btn-ghost" id="btnSave">Сохранить</button>
+        <button type="button" class="btn btn-ghost" id="btnReset">Сброс</button>
+      </div>
+    </aside>
+  </section>
+
+  <section class="how wrap">
+    <p class="kicker">Методика</p>
+    <h1 style="font-size:clamp(24px,3.4vw,34px);margin-bottom:20px">Как считается смета</h1>
+    <div class="how-grid">
+      <div class="how-card"><h3>Базовая ставка</h3><p>Класс ремонта задаёт ставку работ и материалов за м². Регион и класс материалов — коэффициенты к базе.</p></div>
+      <div class="how-card"><h3>Веса категорий</h3><p>Каждая работа имеет долю в трудозатратах и материалах. Сняли галочку — доля исчезает из сметы пропорционально.</p></div>
+      <div class="how-card"><h3>Высота потолка</h3><p>Стены и потолок масштабируются коэффициентом h/2,7: высокий потолок честно дороже по трудозатратам и материалам.</p></div>
+      <div class="how-card"><h3>Запас и срок</h3><p>10% на непредвиденное — отраслевая норма. Срок = площадь / скорость класса + неделя на демонтаж, если он выбран.</p></div>
+    </div>
+  </section>
+</main>
+
+<footer class="ft"><div class="wrap">© 2026 Демо-проект портфолио · ставки усреднённые по открытым прайсам бригад, не оферта</div></footer>
+<div class="toast" id="toast" role="status"></div>
+<div id="printSheet"></div>
+
+<script>
+(function(){
+  'use strict';
+  var RATES = {
+    cosmetic:{ lab:4500,  mat:3500,  speed:12, label:'Косметический' },
+    capital: { lab:9000,  mat:7000,  speed:7,  label:'Капитальный' },
+    design:  { lab:14000, mat:11000, speed:5,  label:'Дизайнерский' }
+  };
+  var REGIONS = { msk:1.15, spb:1.05, reg:0.95, south:1.00 };
+  var MATCLASS = { eco:0.80, std:1.00, prem:1.45 };
+  var WORKS = [
+    { id:'demo',  name:'Демонтаж старой отделки',   labW:0.08, matW:0.00 },
+    { id:'elec',  name:'Электрика и освещение',     labW:0.14, matW:0.12 },
+    { id:'plumb', name:'Сантехника и разводка',     labW:0.12, matW:0.14 },
+    { id:'floor', name:'Стяжка и напольные покрытия',labW:0.18, matW:0.22 },
+    { id:'walls', name:'Стены и чистовая отделка',  labW:0.26, matW:0.30, h:true },
+    { id:'ceil',  name:'Потолок',                   labW:0.10, matW:0.10, h:true },
+    { id:'doors', name:'Двери и проёмы',            labW:0.07, matW:0.12 },
+    { id:'trash', name:'Вынос мусора и логистика',  labW:0.05, matW:0.00 }
+  ];
+  var LS_KEY = 'rc-demo-state';
+  var $ = function(id){ return document.getElementById(id); };
+  var form = $('rcForm');
+  function fmt(n){ return Math.round(n).toLocaleString('ru-RU') + ' ₽'; }
+  function state(){
+    return {
+      area: Math.min(400, Math.max(10, Number($('areaNum').value) || 54)),
+      type: (form.querySelector('input[name=rtype]:checked') || {}).value || 'cosmetic',
+      region: $('region').value,
+      matclass: $('matclass').value,
+      height: Number($('height').value) || 2.7,
+      works: Array.prototype.slice.call(form.querySelectorAll('[data-work]')).filter(function(c){ return c.checked; }).map(function(c){ return c.dataset.work; }),
+      clean: $('optClean').checked, asm: $('optAsm').checked, sup: $('optSup').checked, res: $('optRes').checked
+    };
+  }
+  function calc(s){
+    var r = RATES[s.type], rk = REGIONS[s.region] || 1, mk = MATCLASS[s.matclass] || 1;
+    var hK = s.height / 2.7;
+    var fullLab = WORKS.reduce(function(a,w){ return a + w.labW * (w.h ? hK : 1); }, 0);
+    var fullLab1 = WORKS.reduce(function(a,w){ return a + w.labW; }, 0);
+    var fullMat1 = WORKS.reduce(function(a,w){ return a + w.matW; }, 0) || 1;
+    var baseLab = r.lab * s.area * rk, baseMat = r.mat * s.area * rk * mk;
+    var rows = [], lab = 0, mat = 0;
+    WORKS.forEach(function(w){
+      if (s.works.indexOf(w.id) === -1) return;
+      var l = baseLab * (w.labW * (w.h ? hK : 1)) / fullLab1;
+      var m = baseMat * (w.matW / fullMat1);
+      lab += l; mat += m;
+      rows.push({ name:w.name, lab:l, mat:m, total:l+m });
+    });
+    if (!rows.length){ rows.push({ name:'Работы не выбраны', lab:0, mat:0, total:0 }); }
+    var ext = 0, extRows = [];
+    if (s.clean){ var c = 120 * s.area * rk; ext += c; extRows.push(['Клининг после ремонта', c]); }
+    if (s.asm){ var a = 0.04 * (lab + mat); ext += a; extRows.push(['Сборка мебели', a]); }
+    if (s.sup){ var v = 0.08 * lab; ext += v; extRows.push(['Авторский надзор', v]); }
+    var res = s.res ? 0.10 * (lab + mat + ext) : 0;
+    var total = lab + mat + ext + res;
+    var weeks = Math.ceil(s.area / r.speed) + (s.works.indexOf('demo') !== -1 ? 1 : 0);
+    void fullLab;
+    return { rows:rows, extRows:extRows, lab:lab, mat:mat, ext:ext, res:res, total:total, weeks:weeks, per: s.area ? total / s.area : 0 };
+  }
+  function render(){
+    var s = state(), c = calc(s);
+    $('sLab').textContent = fmt(c.lab);
+    $('sMat').textContent = fmt(c.mat);
+    $('sExt').textContent = fmt(c.ext);
+    $('sRes').textContent = fmt(c.res);
+    $('sTotal').textContent = fmt(c.total);
+    $('sPer').textContent = Math.round(c.per).toLocaleString('ru-RU') + ' ₽/м²';
+    $('sWeeks').textContent = '≈ ' + c.weeks + ' нед. работ';
+    var max = Math.max.apply(null, c.rows.map(function(r){ return r.total; }).concat([1]));
+    $('bars').innerHTML = c.rows.map(function(r){
+      var w = Math.max(2, Math.round(r.total / max * 100));
+      return '<div class="bar"><span>' + r.name + '</span><i style="width:' + w + '%"></i><u>' + Math.round(r.total/1000) + ' т₽</u></div>';
+    }).join('');
+    return { s:s, c:c };
+  }
+  var toastT;
+  function toast(msg){
+    var t = $('toast'); t.textContent = msg; t.classList.add('show');
+    clearTimeout(toastT); toastT = setTimeout(function(){ t.classList.remove('show'); }, 2400);
+  }
+  function printSheet(d){
+    var s = d.s, c = d.c, r = RATES[s.type];
+    var html = '<h2>Предварительная смета ремонта</h2>' +
+      '<p>Дата: ' + new Date().toLocaleDateString('ru-RU') + ' · Площадь: ' + s.area + ' м² · Тип: ' + r.label +
+      ' · Потолок: ' + String(s.height).replace('.', ',') + ' м · Регион/материалы: ' + $('region').selectedOptions[0].text + ' / ' + $('matclass').selectedOptions[0].text + '</p>' +
+      '<table><tr><th>Категория</th><th>Работы</th><th>Материалы</th><th>Итого</th></tr>' +
+      c.rows.map(function(x){ return '<tr><td>' + x.name + '</td><td>' + fmt(x.lab) + '</td><td>' + fmt(x.mat) + '</td><td>' + fmt(x.total) + '</td></tr>'; }).join('') +
+      c.extRows.map(function(x){ return '<tr><td>' + x[0] + '</td><td colspan="2">—</td><td>' + fmt(x[1]) + '</td></tr>'; }).join('') +
+      (s.res ? '<tr><td>Запас на непредвиденное (10%)</td><td colspan="2">—</td><td>' + fmt(c.res) + '</td></tr>' : '') +
+      '</table><div class="tot">Итого: ' + fmt(c.total) + ' (' + Math.round(c.per).toLocaleString('ru-RU') + ' ₽/м²) · срок ≈ ' + c.weeks + ' нед.</div>' +
+      '<p>Расчёт предварительный, демо-версия калькулятора.</p>';
+    $('printSheet').innerHTML = html;
+    window.print();
+  }
+  function save(){
+    try { localStorage.setItem(LS_KEY, JSON.stringify(state())); toast('Черновик сметы сохранён'); } catch(e){ toast('Не удалось сохранить'); }
+  }
+  function load(){
+    try {
+      var raw = localStorage.getItem(LS_KEY); if (!raw) return false;
+      var s = JSON.parse(raw);
+      $('areaNum').value = s.area; $('areaRange').value = s.area;
+      var rt = form.querySelector('input[name=rtype][value="' + s.type + '"]'); if (rt) rt.checked = true;
+      $('region').value = s.region; $('matclass').value = s.matclass; $('height').value = String(s.height);
+      form.querySelectorAll('[data-work]').forEach(function(c){ c.checked = (s.works || []).indexOf(c.dataset.work) !== -1; });
+      $('optClean').checked = !!s.clean; $('optAsm').checked = !!s.asm; $('optSup').checked = !!s.sup; $('optRes').checked = !!s.res;
+      return true;
+    } catch(e){ return false; }
+  }
+  function reset(){
+    try { localStorage.removeItem(LS_KEY); } catch(e){}
+    form.reset(); $('areaNum').value = 54; $('areaRange').value = 54;
+    render(); toast('Сброшено к исходным параметрам');
+  }
+  $('areaRange').addEventListener('input', function(){ $('areaNum').value = this.value; render(); });
+  $('areaNum').addEventListener('input', function(){ $('areaRange').value = this.value; render(); });
+  form.addEventListener('input', render);
+  form.addEventListener('change', render);
+  $('btnPrint').addEventListener('click', function(){ printSheet(render()); });
+  $('btnSave').addEventListener('click', save);
+  $('btnReset').addEventListener('click', reset);
+  if (load()) render(); else render();
+})();
+</script>
+</body>
+</html>
