@@ -29,7 +29,7 @@ Vanilla JS + Canvas/SVG + Service Worker · 80+ ревизий · selftest 62/62
 | Проект | Статус | Демо | Кейс | Стек | Срок |
 |---|---|---|---|---|---|
 | Умный садовод (флагман) | live | [live](https://sgubanov99-glitch.github.io/smart-gardener/) | [кейс](https://sgubanov99-glitch.github.io/portfolio/cases/smart-gardener.html) | Vanilla JS, PWA, Canvas/SVG | 4 месяца |
-| Лендинг кофейни «Пенка» | live | [demo](https://sgubanov99-glitch.github.io/portfolio/demos/cafe-landing/) | [кейс](https://sgubanov99-glitch.github.io/portfolio/cases/cafe-landing.html) | HTML/CSS/JS | 1 день |
+| Лендинг кофейни «Пенка» | концепт | [demo](https://sgubanov99-glitch.github.io/portfolio/demos/cafe-landing/) | [кейс](https://sgubanov99-glitch.github.io/portfolio/cases/cafe-landing.html) | HTML/CSS/JS | 1 день |
 | Калькулятор ремонта | в работе | — | — | JS | 1–2 дня |
 | Инфографика WB/Ozon | в работе | — | — | Figma | 1 день |
 | TG-бот записи клиентов | в работе | — | — | Node.js | 2 дня |
