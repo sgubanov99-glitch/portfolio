@@ -1,1 +1,148 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Инфографика WB/Ozon — галерея серии · Портфолио</title>
+<meta name="description" content="Серия из 10 карточек инфографики для двух SKU: садовый секатор и фитолампа. Контент-план, безопасные зоны, чек-листы требований WB и Ozon." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#F5F6F8; --card:#fff; --ink:#20242E; --muted:#6A7180; --line:rgba(32,36,46,.10);
+  --wb:#CB11AB; --oz:#005BFF; --olive:#64754E; --olive-bg:rgba(138,155,110,.14);
+  --fit:#7A4E9C; --fit-bg:rgba(122,78,156,.12); --r:14px; --shadow:0 8px 24px rgba(32,36,46,.08);
+}
+*{box-sizing:border-box} body{margin:0;font-family:'Manrope',system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+a{color:var(--olive)}
+.hd{position:sticky;top:0;z-index:20;background:rgba(245,246,248,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hd-in{display:flex;align-items:center;justify-content:space-between;height:56px;gap:16px}
+.back{font-size:14px;font-weight:600;color:var(--muted);text-decoration:none}
+.back:hover{color:var(--olive)}
+.hd-note{font-size:12px;color:var(--muted)}
+.hero{padding:52px 0 28px}
+.kicker{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--wb);margin:0 0 10px}
+h1{font-size:clamp(28px,4.4vw,44px);font-weight:800;letter-spacing:-.02em;line-height:1.12;margin:0 0 14px}
+.sub{font-size:16.5px;color:var(--muted);max-width:640px;margin:0 0 22px}
+.specs{display:flex;gap:10px;flex-wrap:wrap;list-style:none;margin:0;padding:0}
+.specs li{font-size:12.5px;font-weight:700;padding:7px 12px;border-radius:999px;background:#fff;border:1px solid var(--line)}
+.specs li.wb{color:var(--wb);border-color:rgba(203,17,171,.35)}
+.specs li.oz{color:var(--oz);border-color:rgba(0,91,255,.35)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 22px}
+.fbtn{font:inherit;font-size:13.5px;font-weight:700;padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer;transition:border-color .15s,color .15s}
+.fbtn.on{border-color:var(--olive);color:var(--olive);background:var(--olive-bg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px;padding-bottom:8px}
+.cfig{margin:0}
+.ccard{position:relative;aspect-ratio:3/4;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);display:flex;flex-direction:column;justify-content:space-between;padding:16px;color:#fff}
+.ccard.sek{background:linear-gradient(160deg,#8A9B6E,#4E5C3C)}
+.ccard.fit{background:linear-gradient(160deg,#9A6BC0,#4E2E66)}
+.cnum{font-size:12px;font-weight:800;letter-spacing:.12em;opacity:.75}
+.ctype{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.85;margin-bottom:6px}
+.chead{font-size:19px;font-weight:800;line-height:1.2;letter-spacing:-.01em}
+.csku{position:absolute;top:14px;right:14px;font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);padding:4px 9px;border-radius:999px}
+.cfig figcaption{font-size:12.5px;color:var(--muted);margin-top:8px}
+.cfig.hide{display:none}
+.sec{padding:44px 0}
+.sec h2{font-size:clamp(22px,3vw,30px);font-weight:800;margin:0 0 20px}
+.req{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.req-card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.req-card h3{margin:0 0 10px;font-size:16px}
+.req-card h3 .tag{font-size:11px;font-weight:800;letter-spacing:.08em;padding:3px 8px;border-radius:999px;margin-left:8px;vertical-align:2px}
+.tag.wb{background:rgba(203,17,171,.12);color:var(--wb)}
+.tag.oz{background:rgba(0,91,255,.12);color:var(--oz)}
+.req-card ul{margin:0;padding-left:18px;font-size:14px;color:var(--muted)}
+.req-card li{margin-bottom:6px}
+.proc{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.pstep{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.pstep b{display:block;font-size:13px;color:var(--olive);margin-bottom:6px}
+.pstep p{margin:0;font-size:14px;color:var(--muted)}
+.ft{padding:26px 0;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+@media (max-width:760px){ .req{grid-template-columns:1fr} .hd-note{display:none} }
+</style>
+</head>
+<body>
+<header class="hd"><div class="wrap hd-in">
+  <a class="back" href="../../#work">← Все проекты</a>
+  <span class="hd-note">галерея серии · концепт-проект портфолио</span>
+</div></header>
 
+<main>
+  <section class="hero wrap">
+    <p class="kicker">Инфографика · маркетплейсы</p>
+    <h1>10 карточек для двух SKU: секатор и фитолампа</h1>
+    <p class="sub">Серия инфографики под требования Wildberries и Ozon: единый стиль, контент-план «главная → выгоды → параметры → сценарий → комплектация», безопасные зоны и иерархия, читаемая с телефона за 3 секунды.</p>
+    <ul class="specs">
+      <li class="wb">WB · 900×1200 (3:4)</li>
+      <li class="oz">Ozon · 750×1000 / 1000×1000</li>
+      <li>PNG / JPG, ≤1 МБ на карточку</li>
+      <li>2 SKU × 5 карточек</li>
+    </ul>
+    <div class="filters" role="group" aria-label="Фильтр по SKU">
+      <button class="fbtn on" data-f="all">Все · 10</button>
+      <button class="fbtn" data-f="sek">Секатор · 5</button>
+      <button class="fbtn" data-f="fit">Фитолампа · 5</button>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="grid" id="grid">
+      <figure class="cfig" data-sku="sek"><div class="ccard sek"><span class="csku">Секатор</span><div><div class="cnum">01</div><div class="ctype">Главная</div><div class="chead">Режет ветки до 25 мм</div></div><div class="cnum">тефлон · храповик · 180 г</div></div><figcaption>Главная: товар под 45°, УТП-заголовок, три чипа свойств</figcaption></figure>
+      <figure class="cfig" data-sku="sek"><div class="ccard sek"><span class="csku">Секатор</span><div><div class="cnum">02</div><div class="ctype">Выгоды</div><div class="chead">4 причины взять на дачу</div></div><div class="cnum">иконки + буллеты в 2 колонки</div></div><figcaption>Выгоды: тeflon-лезвие, храповый механизм, лёгкая рукоять, предохранитель</figcaption></figure>
+      <figure class="cfig" data-sku="sek"><div class="ccard sek"><span class="csku">Секатор</span><div><div class="cnum">03</div><div class="ctype">Параметры</div><div class="chead">Размеры и вес — в карман куртки</div></div><div class="cnum">схема с выносными линиями</div></div><figcaption>Параметры: схема 210 мм / рез 25 мм / 180 г с выносками</figcaption></figure>
+      <figure class="cfig" data-sku="sek"><div class="ccard sek"><span class="csku">Секатор</span><div><div class="cnum">04</div><div class="ctype">Сценарии</div><div class="chead">Розы, сад, виноград</div></div><div class="cnum">3 фото-врезки с подписями</div></div><figcaption>Сценарии: три использования с короткими подписями</figcaption></figure>
+      <figure class="cfig" data-sku="sek"><div class="ccard sek"><span class="csku">Секатор</span><div><div class="cnum">05</div><div class="ctype">Комплект</div><div class="chead">Чехол, масло, гарантия 24 мес</div></div><div class="cnum">раскладка комплектации</div></div><figcaption>Комплектация: состав набора и гарантийное обязательство</figcaption></figure>
+      <figure class="cfig" data-sku="fit"><div class="ccard fit"><span class="csku">Фитолампа</span><div><div class="cnum">06</div><div class="ctype">Главная</div><div class="chead">Полный спектр для крепкой рассады</div></div><div class="cnum">15 Вт · IP44 · клеммы</div></div><figcaption>Главная: лампа над рассадой, чипы мощности и защиты</figcaption></figure>
+      <figure class="cfig" data-sku="fit"><div class="ccard fit"><span class="csku">Фитолампа</span><div><div class="cnum">07</div><div class="ctype">Спектр</div><div class="chead">Пики 450 и 660 нм</div></div><div class="cnum">график спектра с подписями</div></div><figcaption>Спектр: график с пиками синего/красного и пояснением роли</figcaption></figure>
+      <figure class="cfig" data-sku="fit"><div class="ccard fit"><span class="csku">Фитолампа</span><div><div class="cnum">08</div><div class="ctype">Сравнение</div><div class="chead">Чем лучше дешёвых аналогов</div></div><div class="cnum">таблица «мы / они»</div></div><figcaption>Сравнение: мерцание, спектр, гарантия — таблица преимуществ</figcaption></figure>
+      <figure class="cfig" data-sku="fit"><div class="ccard fit"><span class="csku">Фитолампа</span><div><div class="cnum">09</div><div class="ctype">Установка</div><div class="chead">Три шага до первой подсветки</div></div><div class="cnum">нумерованные шаги 1-2-3</div></div><figcaption>Установка: крепление, высота 20–30 см, таймер 12/12</figcaption></figure>
+      <figure class="cfig" data-sku="fit"><div class="ccard fit"><span class="csku">Фитолампа</span><div><div class="cnum">10</div><div class="ctype">Серия</div><div class="chead">Серия «Фитосвет»: 3 модели</div></div><div class="cnum">линейка мощностей</div></div><figcaption>Серия: линейка 10/15/25 Вт для разных площадей</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="sec wrap">
+    <h2>Требования площадок, которые держит серия</h2>
+    <div class="req">
+      <div class="req-card"><h3>Wildberries <span class="tag wb">WB</span></h3><ul>
+        <li>Основной формат 900×1200 px (3:4), JPG/PNG, вес до 10 МБ (держим ≤1 МБ)</li>
+        <li>Без контактов, водяных знаков, цен и надписей «акция/скидка»</li>
+        <li>Товар занимает ≥60% кадра главной карточки, фон без пестроты</li>
+        <li>Безопасные поля 60 px по периметру под системные плашки</li>
+      </ul></div>
+      <div class="req-card"><h3>Ozon <span class="tag oz">OZ</span></h3><ul>
+        <li>750×1000 px (3:4) или 1000×1000 px, JPG/PNG, без текста на главной кроме УТП</li>
+        <li>Rich-контент собирается из тех же блоков серии (переиспользование компонентов)</li>
+        <li>Без медицинских и гарантийных утверждений без документов</li>
+        <li>Единый стиль серии повышает узнаваемость в выдаче и карточке</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <section class="sec wrap">
+    <h2>Как собиралась серия</h2>
+    <div class="proc">
+      <div class="pstep"><b>Шаг 1 · Анализ</b><p>30 карточек конкурентов по двум нишам: выписаны повторяющиеся УТП и пробелы, которые можно занять.</p></div>
+      <div class="pstep"><b>Шаг 2 · Контент-план</b><p>5 ролей карточек на SKU: главная, выгоды, параметры, сценарии, комплект — закрывают вопросы покупателя до вопроса.</p></div>
+      <div class="pstep"><b>Шаг 3 · Сетка и стиль</b><p>Figma auto-layout: одна сетка, общие компоненты буллетов и чипов, две палитры SKU в единой типографике серии.</p></div>
+      <div class="pstep"><b>Шаг 4 · Экспорты</b><p>Варианты Figma под WB и Ozon из одного макета; чек-лист требований перед сдачей, вес и формат каждого файла.</p></div>
+    </div>
+  </section>
+</main>
+
+<footer class="ft"><div class="wrap">© 2026 Демо-галерея портфолио · карточки-плейсхолдеры заменяются файлами дизайнера без правки разметки</div></footer>
+
+<script>
+(function(){
+  var btns = document.querySelectorAll('.fbtn'), figs = document.querySelectorAll('.cfig');
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      btns.forEach(function(x){ x.classList.toggle('on', x === b); });
+      var f = b.dataset.f;
+      figs.forEach(function(fig){ fig.classList.toggle('hide', f !== 'all' && fig.dataset.sku !== f); });
+    });
+  });
+})();
+</script>
+</body>
+</html>
