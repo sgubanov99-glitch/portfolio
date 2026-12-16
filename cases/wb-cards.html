@@ -37,6 +37,8 @@
     <section>
       <h2>Задача</h2>
       <p>Продавец садового инструмента выходит на WB и Ozon с двумя SKU. Нужны серии карточек, которые: соответствуют правилам площадок (форматы, запрет контактов/цен/водяных знаков), передают УТП за 3 секунды скролла с телефона и выглядят одной серией, а не набором разнородных картинок. Срок — один день на серию.</p>
+      <p>Визуал серии — векторная иллюстрация: товары концептные, реальные фото не используются осознанно (единый стиль серии и чистые права вместо стоков); сценарии 04 по той же причине иллюстративные.</p>
+      <p>Роли: контент-план, бриф, чек-листы требований площадок и приёмка — Сергей Губанов; визуал карточек и Figma-плагин — дизайнер KodaCode.</p>
     </section>
 
     <section>
@@ -47,6 +49,7 @@
         <li><strong>Единая сетка серии.</strong> Figma auto-layout: общие компоненты чипов, буллетов и выносок; две палитры SKU (олива/графит и фиолетовый спектр) в одной типографике и одной модульной сетке — серия узнаётся в выдаче.</li>
         <li><strong>Безопасные зоны и иерархия.</strong> Поля 60 px под системные плашки WB, заголовок ≤6 слов, один акцент на карточку, буллеты ≤3 строк — читается с превью 200×267 px.</li>
         <li><strong>Два экспорта из одного макета.</strong> Варианты Figma под 900×1200 (WB) и 750×1000 (Ozon) без перерисовки; чек-лист требований площадок прогоняется перед сдачей каждого файла.</li>
+        <li><strong>Плагин сборки серии.</strong> Figma-плагин (code.js + tokens.json в репозитории) создаёт переменные палитры с двумя режимами SKU, текстовые стили, компоненты с свойствами и карточки с auto-layout; Ozon-кадр — клон WB-макета через rescale. Серия воспроизводима из токенов одной кнопкой, правки палитры = правка переменной, а не десяти макетов.</li>
       </ul>
     </section>
 
@@ -60,7 +63,7 @@
       <div class="case-metrics">
         <div><strong>10</strong><span>карточек в двух сериях</span></div>
         <div><strong>2</strong><span>SKU с единым стилем</span></div>
-        <div><strong>1 день</strong><span>на серию из 5 карточек</span></div>
+        <div><strong>40</strong><span>файлов поставки (wb/oz × png/jpg)</span></div>
         <div><strong>100%</strong><span>пунктов чек-листа площадок</span></div>
       </div>
     </section>
@@ -68,10 +71,10 @@
     <section>
       <h2>Галерея</h2>
       <div class="case-gallery">
-        <figure class="shot-narrow"><div class="placeholder wide" style="max-width:420px;margin:0 auto">01 · Главная секатора: товар 45°, УТП, чипы</div><figcaption>Главная карточка WB: товар ≥60% кадра, заголовок-УТП, три чипа свойств</figcaption></figure>
-        <figure class="shot-narrow"><div class="placeholder wide" style="max-width:420px;margin:0 auto">02 · Выгоды: 4 буллета с иконками</div><figcaption>Выгоды: иконка + буллет в две колонки, один акцент на свойство</figcaption></figure>
-        <figure class="shot-narrow"><div class="placeholder wide" style="max-width:420px;margin:0 auto">07 · Спектр фитолампы: график пиков</div><figcaption>Спектр: график с пиками 450/660 нм — то, чего нет у конкурентов</figcaption></figure>
-        <figure class="shot-narrow"><div class="placeholder wide" style="max-width:420px;margin:0 auto">10 · Серия: линейка мощностей</div><figcaption>Замыкающая карточка серии: линейка моделей и повод вернуться в магазин бренда</figcaption></figure>
+        <figure><img src="../assets/cases/wb-cards/00-series-contact-sheet.jpg" alt="Контактный лист серии из десяти карточек инфографики" width="1600" height="900" loading="lazy" /><figcaption>Контактный лист серии: единая сетка, две палитры SKU, пять ролей карточек на SKU</figcaption></figure>
+        <figure class="shot-narrow"><img src="../demos/wb-cards/img/wb-01-main-sekator.jpg" alt="Главная карточка серии: секатор" width="900" height="1200" loading="lazy" /><figcaption>Главная WB: товар ≥60% кадра, УТП-заголовок, три чипа свойств</figcaption></figure>
+        <figure class="shot-narrow"><img src="../demos/wb-cards/img/wb-07-spectrum-fit.jpg" alt="Карточка спектра фитолампы" width="900" height="1200" loading="lazy" /><figcaption>Спектр: то, чего нет у конкурентов — пики 450/660 нм с ролями</figcaption></figure>
+        <figure class="shot-narrow"><img src="../assets/cases/wb-cards/oz-06-main-fit.jpg" alt="Ozon-версия главной карточки фитолампы 750×1000" width="750" height="1000" loading="lazy" /><figcaption>Второй экспорт из того же макета: Ozon 750×1000 без перерисовки</figcaption></figure>
       </div>
       <p>Полная витрина всех десяти карточек с фильтром по SKU и чек-листами требований — <a href="https://sgubanov99-glitch.github.io/portfolio/demos/wb-cards/">в галерее серии</a>.</p>
     </section>
@@ -83,7 +86,7 @@
 
     <div class="case-actions">
       <a class="btn btn-primary" href="https://sgubanov99-glitch.github.io/portfolio/demos/wb-cards/" target="_blank" rel="noopener">Открыть галерею серии</a>
-      <a class="btn btn-ghost" href="https://github.com/sgubanov99-glitch/portfolio/tree/main/demos/wb-cards" target="_blank" rel="noopener">Код витрины</a>
+      <a class="btn btn-ghost" href="https://github.com/sgubanov99-glitch/portfolio/tree/main/demos/wb-cards" target="_blank" rel="noopener">Плагин и код витрины</a>
     </div>
   </article>
 </main>
