@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1180">
+<title>Калькулятор ремонта — обложка кейса портфолио</title>
+<style>
+/*FONTS*/
+
+:root{
+  --paper:#F4F5F7;
+  --ink:#20242E;
+  --ink-70:rgba(32,36,46,.70);
+  --ink-55:rgba(32,36,46,.55);
+  --ink-40:rgba(32,36,46,.40);
+  --hair:rgba(32,36,46,.14);
+  --hair-soft:rgba(32,36,46,.08);
+  --amber:#E8842C;
+  --amber-deep:#C86F20;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#E9EBEF}
+body{background:var(--paper);color:var(--ink);font:400 15.5px/1.62 'Manrope',sans-serif;padding:0 0 70px;-webkit-font-smoothing:antialiased}
+.page{width:1180px;margin:0 auto;padding:0 56px}
+
+.mast{display:flex;align-items:center;justify-content:space-between;padding:32px 0 16px;border-bottom:1px solid var(--hair)}
+.brand{display:flex;align-items:center;gap:11px}
+.brand .dot{width:7px;height:7px;border-radius:50%;background:var(--amber)}
+.brand b{font-size:13px;font-weight:800}
+.brand span{font-size:13px;color:var(--ink-55);font-weight:600}
+.meta{font-size:10.5px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-40)}
+
+.head{padding:44px 0 0;max-width:860px}
+.kicker{display:flex;align-items:center;gap:9px;font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-55)}
+.kicker .dot{width:6px;height:6px;border-radius:50%;background:var(--amber)}
+h1{font-weight:800;font-size:58px;line-height:1.02;letter-spacing:-.03em;margin:13px 0 0}
+.lede{margin:18px 0 0;font-size:16.5px;line-height:1.62;color:var(--ink-70);max-width:710px}
+
+figure.hero{margin:36px 0 0}
+figure.hero img{display:block;width:100%;height:auto;border:1px solid var(--hair)}
+figcaption{display:flex;justify-content:space-between;gap:24px;margin-top:10px;font-size:11.5px;color:var(--ink-55);font-weight:600}
+
+section{margin-top:54px}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;border-bottom:1px solid var(--hair);padding-bottom:9px}
+h2{font-size:26px;font-weight:800;letter-spacing:-.02em}
+.sec-head .num{font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-40)}
+
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:22px}
+.col{padding-top:11px;border-top:1px solid var(--hair-soft)}
+.col .idx{font-size:15px;font-weight:800;color:var(--amber-deep);letter-spacing:-.01em}
+.col h3{font-size:13.5px;font-weight:700;margin:6px 0 7px}
+.col p{font-size:13.5px;line-height:1.58;color:var(--ink-70)}
+
+.swatches{display:grid;grid-template-columns:repeat(3,1fr);margin-top:24px;border:1px solid var(--hair)}
+.sw{border-right:1px solid var(--hair)}
+.sw:last-child{border-right:0}
+.sw .chip{height:104px;box-shadow:inset 0 0 0 1px rgba(32,36,46,.06)}
+.sw .txt{padding:11px 13px 13px;border-top:1px solid var(--hair)}
+.sw b{display:block;font-size:12px;font-weight:700;letter-spacing:.02em}
+.sw span{display:block;font-size:10.5px;color:var(--ink-55);margin-top:2px;font-weight:600}
+
+.type-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;margin-top:24px}
+.spec{border-top:1px solid var(--hair-soft);padding-top:15px;margin-top:20px}
+.spec dl{display:grid;grid-template-columns:110px 1fr;row-gap:5px;font-size:12px}
+.spec dt{color:var(--ink-40);font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:9.8px;padding-top:2px}
+.spec dd{color:var(--ink-70);font-weight:600}
+.sample-title{font-weight:800;font-size:52px;line-height:1;letter-spacing:-.03em}
+.sample-sub{font-size:20px;font-weight:600;line-height:1.4}
+.sample-chip{font-size:12px;font-weight:700;color:var(--ink-70);margin-top:14px;letter-spacing:.01em}
+
+.scale{display:grid;grid-template-columns:640px 1fr;gap:44px;align-items:start;margin-top:24px}
+.scale img{display:block;border:1px solid var(--hair)}
+.scale-side img{width:120px;height:68px}
+.scale figcaption{display:block;margin-top:9px;font-size:11px;color:var(--ink-55)}
+.scale-side .note{margin-top:22px;max-width:350px;font-size:13px;color:var(--ink-70);line-height:1.6;padding-left:14px;border-left:2px solid var(--amber)}
+
+table{width:100%;border-collapse:collapse;margin-top:22px;font-size:12.5px}
+th{text-align:left;font-size:9.8px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-40);font-weight:700;padding:0 12px 9px 0;border-bottom:1px solid var(--hair)}
+td{padding:11px 12px 11px 0;border-bottom:1px solid var(--hair-soft);color:var(--ink-70);vertical-align:top}
+td:first-child{color:var(--ink);font-weight:700}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;padding-right:24px}
+th:last-child,td:last-child{padding-left:6px}
+tr:last-child td{border-bottom:1px solid var(--hair)}
+
+.note{margin-top:18px;padding-left:15px;border-left:2px solid var(--amber);font-size:13px;line-height:1.6;color:var(--ink-70);max-width:860px}
+.note b{color:var(--ink)}
+
+footer{margin-top:58px;padding-top:15px;border-top:1px solid var(--hair);display:flex;justify-content:space-between;gap:24px;font-size:10.5px;color:var(--ink-40);font-weight:600;letter-spacing:.03em}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="mast">
+    <div class="brand"><span class="dot"></span><b>Калькулятор ремонта</b><span>· кейс портфолио</span></div>
+    <div class="meta">1200 × 675 · 16:9 · декабрь 2026</div>
+  </div>
+
+  <div class="head">
+    <div class="kicker"><span class="dot"></span>Кейс · веб-приложение</div>
+    <h1>Калькулятор ремонта</h1>
+    <p class="lede">Обложка для сетки проектов: плотный заголовок Manrope 800 на бумажном поле, два кадра демо — форма параметров и sticky-смета, и увеличенная разбивка сметы как нижний янтарный акцент.</p>
+  </div>
+
+  <figure class="hero">
+    <img src="exports/repair-calculator.jpg" alt="Обложка кейса «Калькулятор ремонта», 1200 × 675">
+    <figcaption><span>Мастер-макет · 1200 × 675 px · JPG, качество 85</span><span>87 КБ</span></figcaption>
+  </figure>
+
+  <section>
+    <div class="sec-head"><h2>Композиция</h2><span class="num">01 / 05</span></div>
+    <div class="cols">
+      <div class="col">
+        <div class="idx">01</div>
+        <h3>Левая треть — текст</h3>
+        <p>Надзаголовок с янтарной точкой, заголовок 56 px в две строки, янтарный штрих, подзаголовок и три чипа с янтарной обводкой. Блок идёт сверху вниз от 104 px.</p>
+      </div>
+      <div class="col">
+        <div class="idx">02</div>
+        <h3>Веер кадров</h3>
+        <p>Окно формы — 520×461, поворот −2°, обрезка по карточке «Параметры объекта». Sticky-смета — 236×426, поворот +3°, садится на правый нижний угол формы.</p>
+      </div>
+      <div class="col">
+        <div class="idx">03</div>
+        <h3>Нижний акцент</h3>
+        <p>Разбивка сметы крупным планом: пять строк с барами и суммами, карточка 410×231 с тенью. Стоит под текстом, не заходя на окно формы.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><h2>Палитра</h2><span class="num">02 / 05</span></div>
+    <div class="swatches">
+      <div class="sw"><div class="chip" style="background:#F4F5F7"></div><div class="txt"><b>#F4F5F7</b><span>бумага, фон</span></div></div>
+      <div class="sw"><div class="chip" style="background:#20242E"></div><div class="txt"><b>#20242E</b><span>графит, текст</span></div></div>
+      <div class="sw"><div class="chip" style="background:#E8842C"></div><div class="txt"><b>#E8842C</b><span>янтарь, акцент</span></div></div>
+    </div>
+    <p class="note"><b>Три касания янтарём:</b> точка надзаголовка, штрих под заголовком, обводка чипов. Бары внутри кадров и в акцентом блоке — это содержимое демо, а не акценты вёрстки.</p>
+  </section>
+
+  <section>
+    <div class="sec-head"><h2>Типографика</h2><span class="num">03 / 05</span></div>
+    <div class="type-grid">
+      <div>
+        <div class="sample-title">Калькулятор<br>ремонта</div>
+        <div class="spec">
+          <dl>
+            <dt>Шрифт</dt><dd>Manrope ExtraBold 800</dd>
+            <dt>Размер</dt><dd>56 px / 1,0 · две строки</dd>
+            <dt>Трекинг</dt><dd>−0,028 em</dd>
+            <dt>Цвет</dt><dd>#20242E</dd>
+            <dt>Лицензия</dt><dd>Google Fonts, OFL</dd>
+          </dl>
+        </div>
+      </div>
+      <div>
+        <div class="sample-sub">смета за минуту</div>
+        <div class="sample-chip">vanilla JS · живой пересчёт · печать сметы</div>
+        <div class="spec">
+          <dl>
+            <dt>Шрифт</dt><dd>Manrope</dd>
+            <dt>Размер</dt><dd>20 px / 600 — подзаголовок<br>12 px / 700 — чипы</dd>
+            <dt>Трекинг</dt><dd>−0,006 em / +0,004 em</dd>
+            <dt>Лицензия</dt><dd>Google Fonts, OFL</dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><h2>Проверка масштаба</h2><span class="num">04 / 05</span></div>
+    <div class="scale">
+      <figure>
+        <img src="exports/repair-calculator-thumb.jpg" width="640" height="360" alt="Обложка в размере 640 × 360">
+        <figcaption><b>640 × 360</b> — карточка в README, 37 КБ</figcaption>
+      </figure>
+      <div class="scale-side">
+        <figure>
+          <img src="exports/repair-calculator.jpg" width="120" height="68" alt="Обложка в размере 120 × 68">
+          <figcaption><b>120 × 68</b> — превью Telegram</figcaption>
+        </figure>
+        <p class="note">В миниатюре держатся три пятна: тёмный заголовок слева, белый кадр формы и янтарные бары снизу слева. Смета читается как вертикальная полоса справа.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><h2>Экспорты</h2><span class="num">05 / 05</span></div>
+    <table>
+      <colgroup><col style="width:31%"><col style="width:12%"><col style="width:12%"><col style="width:12%"><col style="width:33%"></colgroup>
+      <thead><tr><th>Файл</th><th>Формат</th><th>Размер</th><th class="num">Вес</th><th>Назначение</th></tr></thead>
+      <tbody>
+        <tr><td>repair-calculator.jpg</td><td>JPG, q85</td><td>1200 × 675</td><td class="num">87 КБ</td><td>Сетка проектов, страница кейса</td></tr>
+        <tr><td>repair-calculator-og.png</td><td>PNG</td><td>1200 × 630</td><td class="num">412 КБ</td><td>Соц-превью, обрезка по центру</td></tr>
+        <tr><td>repair-calculator-thumb.jpg</td><td>JPG</td><td>640 × 360</td><td class="num">37 КБ</td><td>Карточка проекта в README</td></tr>
+        <tr><td>rc-cover-source.html</td><td>HTML + CSS</td><td>1200 × 675</td><td class="num">—</td><td>Исходник: координаты, шрифты, токены</td></tr>
+      </tbody>
+    </table>
+
+    <table>
+      <colgroup><col style="width:19%"><col style="width:7%"><col style="width:7%"><col style="width:7%"><col style="width:7%"><col style="width:9%"><col style="width:44%"></colgroup>
+      <thead><tr><th>Элемент</th><th>X</th><th>Y</th><th>Ш</th><th>В</th><th>Поворот</th><th>Примечание</th></tr></thead>
+      <tbody>
+        <tr><td>Текстовый блок</td><td>64</td><td>104</td><td>356</td><td>—</td><td>0°</td><td>Manrope 800 / 600 / 700</td></tr>
+        <tr><td>Окно формы</td><td>424</td><td>96</td><td>520</td><td>461</td><td>−2°</td><td>радиус 14, тень 0 22 44 / 15%</td></tr>
+        <tr><td>Окно сметы</td><td>892</td><td>232</td><td>236</td><td>426</td><td>+3°</td><td>радиус 24, поверх формы</td></tr>
+        <tr><td>Акцент-бары</td><td>22</td><td>430</td><td>410</td><td>231</td><td>0°</td><td>5 строк, радиус 18, тень 0 18 36 / 12%</td></tr>
+        <tr><td>Фон</td><td>0</td><td>0</td><td>1200</td><td>675</td><td>—</td><td>#F4F5F7, янтарное свечение справа</td></tr>
+      </tbody>
+    </table>
+
+    <p class="note"><b>Скриншоты:</b> только кадрирование и пропорциональное уменьшение, цвета демо не правились. <b>Текст:</b> набран вручную, Manrope. <b>Эмодзи и водяные знаки:</b> нет.</p>
+  </section>
+
+  <footer>
+    <span>Manrope — Google Fonts, OFL. Палитра демо без изменений.</span>
+    <span>16 декабря 2026</span>
+  </footer>
+
+</div>
+</body>
+</html>
