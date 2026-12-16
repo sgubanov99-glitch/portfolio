@@ -27,21 +27,28 @@ Vanilla JS + Canvas/SVG + Service Worker · 80+ ревизий · selftest 62/62
 Vanilla JS, ~45 КБ, пересчёт <16 мс, Lighthouse 99.
 [Кейс →](https://sgubanov99-glitch.github.io/portfolio/cases/repair-calculator.html)
 
+## Новая работа: инфографика WB/Ozon
+
+**Серия из 10 карточек для двух SKU** (секатор прививочный и фитолампа «Фитосвет»): контент-план пяти ролей
+карточек на SKU, единая сетка и две палитры-режима в переменных Figma, экспорты WB 900×1200 и Ozon 750×1000
+из одного макета, плагин сборки серии из токенов. Поставка — 40 файлов (wb/oz × PNG/JPG), каждый ≤1 МБ.
+[Галерея серии →](https://sgubanov99-glitch.github.io/portfolio/demos/wb-cards/) · [Кейс →](https://sgubanov99-glitch.github.io/portfolio/cases/wb-cards.html)
+
 ## Проекты
 
 | Проект | Статус | Демо | Кейс | Стек | Срок |
-| ---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- |
 | Умный садовод (флагман) | live | [live](https://sgubanov99-glitch.github.io/smart-gardener/) | [кейс](https://sgubanov99-glitch.github.io/portfolio/cases/smart-gardener.html) | Vanilla JS, PWA, Canvas/SVG | 4 месяца |
 | Лендинг кофейни «Пенка» | концепт | [demo](https://sgubanov99-glitch.github.io/portfolio/demos/cafe-landing/) | [кейс](https://sgubanov99-glitch.github.io/portfolio/cases/cafe-landing.html) | HTML/CSS/JS | 1 день |
 | Калькулятор ремонта «Смета·про» | концепт | [demo](https://sgubanov99-glitch.github.io/portfolio/demos/repair-calculator/) | [кейс](https://sgubanov99-glitch.github.io/portfolio/cases/repair-calculator.html) | Vanilla JS, localStorage | 1,5 дня |
-| Инфографика WB/Ozon | в работе | — | — | Figma | 1 день |
+| Инфографика WB/Ozon (серия 10 карточек) | концепт | [галерея](https://sgubanov99-glitch.github.io/portfolio/demos/wb-cards/) | [кейс](https://sgubanov99-glitch.github.io/portfolio/cases/wb-cards.html) | Figma, Figma Plugin API | 2 дня |
 | TG-бот записи клиентов | в работе | — | — | Node.js | 2 дня |
 
 ## Стек и навыки
 
 - **Frontend:** JavaScript (ES2022), HTML5, CSS3, Canvas API, SVG-спрайты, Service Worker/PWA, IndexedDB
 - **Инструменты:** Git / GitHub Pages, DevTools, Lighthouse, Яндекс.Метрика
-- **Дизайн:** Figma, инфографика для маркетплейсов, UI-токены, адаптивные раскладки
+- **Дизайн:** Figma (auto-layout, components, variables), Figma Plugin API, инфографика для маркетплейсов, UI-токены, адаптивные раскладки
 - **Backend (базово):** Node.js, Express, MongoDB, Telegram Bot API
 
 ## Принципы
@@ -57,10 +64,10 @@ Vanilla JS, ~45 КБ, пересчёт <16 мс, Lighthouse 99.
     ├─ index.html            # хаб: обо мне, навыки, сетка проектов, контакты
     ├─ css/                  # стили хаба (portfolio.css) и кейсов (case.css)
     ├─ cases/                # страницы кейсов; template.html — шаблон нового кейса
-    ├─ demos/                # живые демо простых проектов
+    ├─ demos/                # живые демо; wb-cards — галерея серии + плагин Figma (figma-plugin/)
     └─ assets/
        ├─ covers/            # обложки кейсов 1200×675 (+ og 1200×630, thumb 640×360)
-       ├─ cases/             # галереи скриншотов по кейсам
+       ├─ cases/             # галереи скриншотов и контактные листы по кейсам
        └─ src/               # редактируемые исходники обложек и макетов
 
 ## Контакты
