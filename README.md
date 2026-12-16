@@ -6,8 +6,6 @@
      относительные пути GitHub открывает как код файла (blob/tree), а не как живую страницу.
      Внутри самих страниц сайта (index.html, cases/*.html) ссылки остаются относительными. -->
 
-![Умный садовод — обложка флагманского кейса](assets/covers/smart-gardener.jpg)
-
 ## Флагман
 
 **[Умный садовод](https://sgubanov99-glitch.github.io/smart-gardener/)** — PWA-планировщик дачного участка:
@@ -16,21 +14,26 @@
 Vanilla JS + Canvas/SVG + Service Worker · 80+ ревизий · selftest 62/62 · Lighthouse Performance 91, LCP 2.9s.
 [Кейс →](https://sgubanov99-glitch.github.io/portfolio/cases/smart-gardener.html)
 
-![Кофейня «Пенка» — обложка кейса](assets/covers/cafe-landing-thumb.jpg)
-
 ## Новый кейс: лендинг кофейни
 
 **[Кофейня «Пенка»](https://sgubanov99-glitch.github.io/portfolio/demos/cafe-landing/)** — одностраничный лендинг одним файлом:
 меню, о нас, отзывы, форма брони столика с валидацией. HTML/CSS/JS, без сборки, ~40 КБ, Lighthouse 98, деплой за 10 минут.
 [Кейс →](https://sgubanov99-glitch.github.io/portfolio/cases/cafe-landing.html)
 
+## Новый кейс: калькулятор ремонта
+
+**[Смета·про](https://sgubanov99-glitch.github.io/portfolio/demos/repair-calculator/)** — калькулятор стоимости ремонта одним файлом:
+модель весов работ и материалов, живой пересчёт сметы, печатная версия таблицы, черновик в localStorage.
+Vanilla JS, ~45 КБ, пересчёт <16 мс, Lighthouse 99.
+[Кейс →](https://sgubanov99-glitch.github.io/portfolio/cases/repair-calculator.html)
+
 ## Проекты
 
 | Проект | Статус | Демо | Кейс | Стек | Срок |
-|---|---|---|---|---|---|
+| ---|---|---|---|---|---|
 | Умный садовод (флагман) | live | [live](https://sgubanov99-glitch.github.io/smart-gardener/) | [кейс](https://sgubanov99-glitch.github.io/portfolio/cases/smart-gardener.html) | Vanilla JS, PWA, Canvas/SVG | 4 месяца |
 | Лендинг кофейни «Пенка» | концепт | [demo](https://sgubanov99-glitch.github.io/portfolio/demos/cafe-landing/) | [кейс](https://sgubanov99-glitch.github.io/portfolio/cases/cafe-landing.html) | HTML/CSS/JS | 1 день |
-| Калькулятор ремонта | в работе | — | — | JS | 1–2 дня |
+| Калькулятор ремонта «Смета·про» | концепт | [demo](https://sgubanov99-glitch.github.io/portfolio/demos/repair-calculator/) | [кейс](https://sgubanov99-glitch.github.io/portfolio/cases/repair-calculator.html) | Vanilla JS, localStorage | 1,5 дня |
 | Инфографика WB/Ozon | в работе | — | — | Figma | 1 день |
 | TG-бот записи клиентов | в работе | — | — | Node.js | 2 дня |
 
