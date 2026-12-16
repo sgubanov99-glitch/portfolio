@@ -1,0 +1,10 @@
+{
+  "name": "Карточки серии — сборка исходника",
+  "id": "koda-cards-series",
+  "api": "1.0.0",
+  "main": "code.js",
+  "editorType": [
+    "figma"
+  ],
+  "documentAccess": "dynamic-page"
+}
