@@ -1,0 +1,226 @@
+/* ============================================================
+   Обложка кейса «Инфографика WB/Ozon» — 1200x675
+   Поля серии: крем #EDE7D3 (секатор) + лаванда #F3E9FF (фитолампа).
+   Акцентов ровно три: янтарная точка, градиентный штрих,
+   фиолетовая обводка чипов. Всё остальное цветное — содержимое кадров.
+   ============================================================ */
+
+:root {
+  /* --- поля обложки --- */
+  --cv-w: 1200px;
+  --cv-h: 675px;
+  --cv-cream: #EDE7D3;   /* = --sek-cream серии */
+  --cv-lav: #F3E9FF;     /* лавандовое поле, только здесь */
+
+  /* --- текст --- */
+  --cv-ink: #20242E;     /* графит */
+  --cv-ink-70: rgba(32, 36, 46, 0.7);
+  --cv-ink-82: rgba(32, 36, 46, 0.82);
+
+  /* --- акценты (токены серии) --- */
+  --cv-honey: #D9A05B;   /* = --sek-honey */
+  --cv-violet: #B45CFF;  /* = --fit-violet */
+
+  /* --- тень кадров серии --- */
+  --cv-shadow: 0 22px 44px rgba(32, 36, 46, 0.16);
+  --cv-shadow-mini: 0 1px 3px rgba(32, 36, 46, 0.14);
+
+  /* --- диагональный стык полей: 12° к вертикали, сдвиг 143px на 675px --- */
+  --cv-seam-top: 600px;
+  --cv-seam-bot: 457px;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  width: var(--cv-w);
+  height: var(--cv-h);
+  overflow: hidden;
+  background: var(--cv-cream);
+  font-family: 'Manrope', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.cover {
+  position: relative;
+  width: var(--cv-w);
+  height: var(--cv-h);
+  overflow: hidden;
+}
+
+/* ---------- слой 1 · фон: двойное поле серии ---------- */
+
+/* резкая граница по стыку: сверху x600, снизу x457 → ровно 12° */
+.field--lav {
+  position: absolute;
+  inset: 0;
+  background: var(--cv-lav);
+  clip-path: polygon(600px 0, 1200px 0, 1200px 675px, 457px 675px);
+}
+
+/* мягкий край поверх стыка: полоса с градиентом, повёрнутая на те же 12° */
+.field--seam {
+  position: absolute;
+  left: 560px;
+  top: -40px;
+  width: 130px;
+  height: 820px;
+  transform-origin: 40px 40px;
+  transform: rotate(12deg);
+  background: linear-gradient(
+    90deg,
+    rgba(243, 233, 255, 0) 0%,
+    rgba(243, 233, 255, 0.55) 34%,
+    #F3E9FF 62%,
+    #F3E9FF 100%
+  );
+  pointer-events: none;
+}
+
+/* ---------- слой 2 · текстовый блок ---------- */
+
+.copy {
+  position: absolute;
+  left: 64px;
+  top: 120px;
+  width: 470px;
+  z-index: 4;
+}
+
+.kicker {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--cv-ink-70);
+}
+
+/* касание акцента 1 из 3 */
+.kicker i {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--cv-honey);
+}
+
+.copy h1 {
+  margin: 16px 0 0;
+  font-size: 36px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--cv-ink);
+}
+
+/* касание акцента 2 из 3 — единственное место, где сходятся обе палитры */
+.rule {
+  width: 140px;
+  height: 5px;
+  margin: 22px 0 0;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--cv-honey), var(--cv-violet));
+}
+
+.sub {
+  margin: 18px 0 0;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--cv-ink-82);
+}
+
+.chips {
+  display: flex;
+  gap: 8px;
+  margin: 68px 0 0;
+  padding: 0;
+  list-style: none;
+}
+/* касание акцента 3 из 3 — фиолетовая обводка */
+.chips li {
+  padding: 5px 11px;
+  border: 1px solid rgba(180, 92, 255, 0.6);
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--cv-ink);
+  white-space: nowrap;
+}
+
+/* ---------- слой 3 · веер кадров ---------- */
+
+.fan {
+  position: absolute;
+  width: 300px;
+  height: 400px;
+  border-radius: 4px;
+  box-shadow: var(--cv-shadow);
+  display: block;
+}
+
+.fan--1 { left: 497px; top: 70px; transform: rotate(-3deg); z-index: 1; }
+.fan--2 { left: 690px; top: 110px; transform: rotate(1deg); z-index: 2; }
+.fan--3 { left: 870px; top: 150px; transform: rotate(4deg); z-index: 3; }
+
+/* ---------- слой 4 · рукописная нота ---------- */
+
+.note {
+  position: absolute;
+  left: 470px;
+  top: 520px;
+  z-index: 6;
+  transform: rotate(-2deg);
+  font-family: 'Caveat', cursive;
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--cv-violet);
+  white-space: nowrap;
+}
+
+.note svg {
+  position: absolute;
+  left: 412px;
+  top: -46px;
+  width: 84px;
+  height: 56px;
+  overflow: visible;
+}
+
+/* ---------- слой 5 · плёнка серии ---------- */
+
+.strip {
+  position: absolute;
+  left: 244px;
+  top: 566px;
+  display: flex;
+  gap: 8px;
+  z-index: 5;
+}
+
+.strip img {
+  width: 64px;
+  height: 85px;
+  border-radius: 6px;
+  box-shadow: var(--cv-shadow-mini);
+  display: block;
+}
+
+/* ---------- проверка масштаба ---------- */
+
+/* ог-кроп 1200x630 — центр кадра: видна полоса y22..652 */
+body.og {
+  width: 1200px;
+  height: 630px;
+  overflow: hidden;
+}
+body.og .cover {
+  transform: translateY(-22px);
+}

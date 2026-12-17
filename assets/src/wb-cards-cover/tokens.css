@@ -1,0 +1,80 @@
+/* ============================================================
+   Серия карточек WB/Ozon — дизайн-токены
+   Один источник правды для палитр SKU и типографики.
+   Палитры сверены между карточками серии (пипетка -> токен).
+   ============================================================ */
+
+@font-face {
+  font-family: 'Manrope';
+  src: url('../fonts/Manrope.ttf') format('truetype');
+  font-weight: 200 800;
+  font-display: block;
+}
+@font-face {
+  font-family: 'Caveat';
+  src: url('../fonts/Caveat.ttf') format('truetype');
+  font-weight: 400 700;
+  font-display: block;
+}
+
+:root {
+  /* --- модульная сетка 900x1200 --- */
+  --w: 900px;
+  --h: 1200px;
+  --safe: 60px;          /* безопасные поля */
+  --content-w: 780px;    /* 900 - 2*60 */
+  --gutter: 24px;
+  --col: 43px;           /* (780 - 11*24) / 12 */
+
+  /* --- типографика --- */
+  --font: 'Manrope', system-ui, sans-serif;
+  --font-hand: 'Caveat', cursive;
+
+  --h1-size: 78px;
+  --h1-lh: 0.98;
+  --h1-track: -0.03em;
+
+  --h2-size: 54px;
+  --h2-lh: 1.02;
+
+  --body-size: 30px;
+  --body-lh: 1.35;
+
+  --chip-size: 29px;
+  --chip-icon: 24px;
+  --kicker-size: 22px;
+  --kicker-track: 0.16em;
+
+  /* ============================================================
+     SKU 1 — СЕКАТОР. Оливковая гамма
+     ============================================================ */
+  --sek-bg-1: #757A5E;
+  --sek-bg-2: #464B38;
+  --sek-ink: #FFFFFF;
+  --sek-ink-soft: rgba(255, 255, 255, 0.70);
+  --sek-cream: #EDE7D3;
+  --sek-honey: #D9A05B;      /* единственный тёплый акцент */
+  --sek-steel-1: #E2E8EB;
+  --sek-steel-2: #98A2A7;
+  --sek-steel-3: #6C767B;
+  --sek-graphite-1: #3A4034;
+  --sek-graphite-2: #22261E;
+  --sek-chip-bg: rgba(255, 255, 255, 0.10);
+  --sek-chip-br: rgba(255, 255, 255, 0.20);
+
+  /* ============================================================
+     SKU 2 — ФИТОЛАМПА. Фиолетовая гамма
+     ============================================================ */
+  --fit-bg-1: #241640;
+  --fit-bg-2: #100A1E;
+  --fit-ink: #FFFFFF;
+  --fit-ink-soft: rgba(255, 255, 255, 0.70);
+  --fit-violet: #B45CFF;     /* единственный акцент */
+  --fit-violet-soft: rgba(180, 92, 255, 0.45);
+  --fit-blue: #5B7CFF;
+  --fit-red: #FF4D6D;
+  --fit-leaf-1: #6FBF6A;
+  --fit-leaf-2: #3E8F4E;
+  --fit-chip-bg: rgba(255, 255, 255, 0.09);
+  --fit-chip-br: rgba(180, 92, 255, 0.35);
+}
