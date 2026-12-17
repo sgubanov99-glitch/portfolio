@@ -1,1 +1,118 @@
-
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>TG-бот записи клиентов — демо-симулятор · Портфолио</title>
+<meta name="description" content="Интерактивный симулятор диалога Telegram-бота записи клиентов: услуга, мастер, дата, время, подтверждение, мои записи и отмена. Та же машина состояний, что в боевом bot.js." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --tg-bg:#E7EBF0; --tg-head:#FFFFFF; --in:#FFFFFF; --out:#EEFFDE;
+  --ink:#20242E; --muted:#70757E; --blue:#2AABEE; --blue-dk:#1E96D8;
+  --line:rgba(32,36,46,.10); --r:14px;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Manrope',system-ui,sans-serif;color:var(--ink);background:var(--tg-bg);height:100vh;display:flex;flex-direction:column}
+.tg-head{background:var(--tg-head);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;align-items:center;gap:12px;flex:none}
+.tg-ava{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--blue),#7BC862);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;flex:none}
+.tg-name{font-weight:700;font-size:15px}
+.tg-status{font-size:12px;color:var(--muted)}
+.tg-status.on{color:var(--blue)}
+.chat{flex:1;overflow-y:auto;padding:16px 12px 8px;display:flex;flex-direction:column;gap:8px}
+.msg{max-width:78%;padding:9px 12px;border-radius:var(--r);font-size:14px;line-height:1.45;box-shadow:0 1px 2px rgba(32,36,46,.10);white-space:pre-line;animation:pop .18s ease}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.msg.in{background:var(--in);align-self:flex-start;border-bottom-left-radius:4px}
+.msg.out{background:var(--out);align-self:flex-end;border-bottom-right-radius:4px}
+.msg .t{display:block;font-size:10.5px;color:var(--muted);text-align:right;margin-top:4px}
+.msg.typing{color:var(--muted)}
+.kb{flex:none;padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));background:var(--tg-head);border-top:1px solid var(--line);display:grid;gap:6px}
+.kb-row{display:grid;gap:6px}
+.kb button{font:inherit;font-size:13.5px;font-weight:600;padding:10px 8px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--blue-dk);cursor:pointer;transition:background .12s}
+.kb button:hover{background:rgba(42,171,238,.08)}
+.kb button[disabled]{color:var(--muted);background:rgba(32,36,46,.05);cursor:not-allowed;text-decoration:line-through}
+.kb button.wide{grid-column:1/-1}
+.input{flex:none;display:flex;gap:8px;padding:8px 10px;background:var(--tg-head);border-top:1px solid var(--line)}
+.input input{flex:1;font:inherit;font-size:14px;padding:10px 14px;border:1px solid var(--line);border-radius:999px;outline:none}
+.input input:focus{border-color:var(--blue)}
+.input button{width:42px;height:42px;border-radius:50%;border:none;background:var(--blue);color:#fff;font-size:17px;cursor:pointer;flex:none}
+.note{flex:none;text-align:center;font-size:11px;color:var(--muted);padding:6px 12px;background:rgba(255,255,255,.6)}
+</style>
+</head>
+<body>
+<header class="tg-head">
+  <div class="tg-ava">П</div>
+  <div><div class="tg-name">Бот записи · салон «Пион»</div><div class="tg-status on" id="status">в сети · демо-симулятор</div></div>
+</header>
+<main class="chat" id="chat" aria-live="polite"></main>
+<div class="kb" id="kb"></div>
+<div class="input"><input id="txt" placeholder="Сообщение…" aria-label="Сообщение боту" /><button id="send" aria-label="Отправить">➤</button></div>
+<div class="note">Симулятор диалога: та же машина состояний, что в боевом bot.js (Node.js 18+, 0 зависимостей). Записи хранятся в localStorage.</div>
+<script>
+(function(){
+'use strict';
+/* --- справочники (идентичны bot.js) --- */
+var SERVICES=[{id:'hair',name:'Стрижка',min:60,price:1500},{id:'color',name:'Окрашивание',min:120,price:3500},{id:'mani',name:'Маникюр',min:90,price:1200},{id:'brow',name:'Брови + ресницы',min:45,price:900}];
+var MASTERS=[{id:'anna',name:'Анна',svc:['hair','color']},{id:'marina',name:'Марина',svc:['mani']},{id:'olga',name:'Ольга',svc:['brow','hair']}];
+var SLOTS=['10:00','11:30','13:00','14:30','16:00','17:30'];
+function days(){var out=[],d=new Date();for(var i=1;i<=7;i++){var x=new Date(d);x.setDate(d.getDate()+i);out.push(x);}return out;}
+function fmtDay(x){var wd=['вс','пн','вт','ср','чт','пт','сб'];return wd[x.getDay()]+' '+String(x.getDate()).padStart(2,'0')+'.'+String(x.getMonth()+1).padStart(2,'0');}
+function isoDay(x){return x.toISOString().slice(0,10);}
+function occupied(di,mi,si){return ((di*7+mi*13+si*5)%3)===0;}   // детерминированная занятость для демо
+/* --- хранилище записей --- */
+var LS='tgb-bookings';
+function load(){try{return JSON.parse(localStorage.getItem(LS))||[];}catch(e){return[];}}
+function save(b){try{localStorage.setItem(LS,JSON.stringify(b));}catch(e){}}
+var bookings=load();
+/* --- UI --- */
+var chat=document.getElementById('chat'),kb=document.getElementById('kb'),txt=document.getElementById('txt');
+function now(){var d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');}
+function add(cls,text){var m=document.createElement('div');m.className='msg '+cls;m.innerHTML=text+'<span class="t">'+now()+'</span>';chat.appendChild(m);chat.scrollTop=chat.scrollHeight;return m;}
+function typing(cb){var m=add('in','печатает…');m.classList.add('typing');setTimeout(function(){m.remove();cb();},420);}
+function keys(rows){kb.innerHTML='';rows.forEach(function(r){var row=document.createElement('div');row.className='kb-row';row.style.gridTemplateColumns='repeat('+(r.cols||1)+',1fr)';r.items.forEach(function(it){var b=document.createElement('button');b.textContent=it.label;if(it.disabled)b.disabled=true;if(it.wide)b.classList.add('wide');b.addEventListener('click',function(){add('out',esc(it.label));it.fn();});row.appendChild(b);});kb.appendChild(row);});}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+/* --- машина состояний --- */
+var S={step:'idle',draft:null,name:localStorage.getItem('tgb-name')||''};
+function menu(){S.step='menu';typing(function(){add('in','Чем помочь? Выберите действие:');keys([
+ {cols:2,items:[{label:'📅 Записаться',fn:startBook},{label:'📋 Мои записи',fn:myList}]},
+ {cols:1,items:[{label:'❓ Помощь',fn:help}]}]);});}
+function help(){typing(function(){add('in','Я демо-симулятор боевого бота (bot.js, Node.js 18+, без зависимостей).\nЗапись: услуга → мастер → дата → время → подтверждение.\nОтмена — в «Мои записи». Занятые слоты перечёркнуты.');menuKeys();});}
+function menuKeys(){keys([{cols:2,items:[{label:'📅 Записаться',fn:startBook},{label:'📋 Мои записи',fn:myList}]},{cols:1,items:[{label:'⬅️ В меню',fn:menu}]}]);}
+function startBook(){S.draft={};S.step='service';typing(function(){add('in','Выберите услугу:');var items=SERVICES.map(function(s){return{label:s.name+' · '+s.min+' мин · '+s.price+' ₽',fn:function(){S.draft.svc=s;pickMaster();}};});keys([{cols:1,items:items},{cols:1,items:[{label:'⬅️ Отмена',fn:menu}]}]);});}
+function pickMaster(){S.step='master';var list=MASTERS.filter(function(m){return m.svc.indexOf(S.draft.svc.id)!==-1;});typing(function(){add('in','Услуга: <b>'+esc(S.draft.svc.name)+'</b>.\nК кому запишем?');keys([{cols:1,items:list.map(function(m){return{label:m.name,fn:function(){S.draft.mst=m;pickDate();}};})},{cols:1,items:[{label:'⬅️ Назад',fn:startBook}]}]);});}
+function pickDate(){S.step='date';var D=days();typing(function(){add('in','Мастер: <b>'+esc(S.draft.mst.name)+'</b>.\nВыберите дату (ближайшие 7 дней):');var rows=[];for(var i=0;i<D.length;i+=2){rows.push({cols:2,items:[i,i+1].filter(function(j){return j<D.length;}).map(function(j){return{label:fmtDay(D[j]),fn:function(){S.draft.date=D[j];S.draft.di=j;pickTime();}};})});}rows.push({cols:1,items:[{label:'⬅️ Назад',fn:pickMaster}]});keys(rows);});}
+function pickTime(){S.step='time';var mi=MASTERS.indexOf(S.draft.mst);typing(function(){add('in','Дата: <b>'+esc(fmtDay(S.draft.date))+'</b>.\nСвободные окна ('+S.draft.svc.min+' мин):');var items=SLOTS.map(function(t,si){var busy=occupied(S.draft.di,mi,si)||bookings.some(function(b){return b.master===S.draft.mst.id&&b.date===isoDay(S.draft.date)&&b.time===t&&b.status==='active';});return{label:t,disabled:busy,fn:function(){if(busy)return;S.draft.time=t;confirmStep();}};});var rows=[];for(var i=0;i<items.length;i+=3)rows.push({cols:3,items:items.slice(i,i+3)});rows.push({cols:1,items:[{label:'⬅️ Назад',fn:pickDate}]});keys(rows);});}
+function confirmStep(){S.step='confirm';typing(function(){add('in','Проверьте запись:\n\n'+esc(S.draft.svc.name)+' ('+S.draft.svc.min+' мин, '+S.draft.svc.price+' ₽)\n'+esc(S.draft.mst.name)+'\n'+esc(fmtDay(S.draft.date))+' в '+esc(S.draft.time)+'\n\nПодтвердить?');keys([{cols:2,items:[{label:'✅ Подтвердить',fn:doConfirm},{label:'⬅️ Назад',fn:pickTime}]}]);});}
+function doConfirm(){
+  if(!S.name){S.step='askname';typing(function(){add('in','Как вас записать? Напишите имя сообщением.');});keys([{cols:1,items:[{label:'⬅️ Отмена',fn:menu}]}]);return;}
+  finish();
+}
+function finish(){
+  var id='B-'+String(Date.now()).slice(-4);
+  bookings.push({id:id,service:S.draft.svc.id,master:S.draft.mst.id,date:isoDay(S.draft.date),time:S.draft.time,client:S.name,status:'active'});
+  save(bookings);S.step='done';
+  typing(function(){add('in','Готово! Запись <b>'+id+'</b> создана:\n'+esc(S.draft.svc.name)+' · '+esc(S.draft.mst.name)+' · '+esc(fmtDay(S.draft.date))+' '+esc(S.draft.time)+'\n\nНапомню за сутки до визита. Отмена — в «Мои записи».');menuKeys();});
+}
+function myList(){S.step='my';var act=bookings.filter(function(b){return b.status==='active';});typing(function(){
+  if(!act.length){add('in','Активных записей нет. Записаться?');keys([{cols:1,items:[{label:'📅 Записаться',fn:startBook},{label:'⬅️ В меню',fn:menu}]}]);return;}
+  add('in','Ваши записи:');
+  keys(act.map(function(b){var s=SERVICES.find(function(x){return x.id===b.service;}),m=MASTERS.find(function(x){return x.id===b.master;});return{cols:1,items:[{label:b.id+' · '+s.name+' · '+m.name+' · '+b.date.slice(8,10)+'.'+b.date.slice(5,7)+' '+b.time,fn:function(){cancelAsk(b.id);}}]};}).concat([{cols:1,items:[{label:'⬅️ В меню',fn:menu}]}]));
+});}
+function cancelAsk(id){S.step='cancel';typing(function(){add('in','Отменить запись <b>'+esc(id)+'</b>?');keys([{cols:2,items:[{label:'Да, отменить',fn:function(){cancelDo(id);}},{label:'⬅️ Оставить',fn:myList}]}]);});}
+function cancelDo(id){var b=bookings.find(function(x){return x.id===id;});if(b)b.status='cancelled';save(bookings);typing(function(){add('in','Запись '+esc(id)+' отменена. Слот снова свободен.');myList();});}
+/* --- ввод текста (имя) --- */
+function sendText(){var v=txt.value.trim();if(!v)return;txt.value='';add('out',esc(v));
+  if(S.step==='askname'){S.name=v;localStorage.setItem('tgb-name',v);finish();}
+  else if(S.step==='idle'){typing(function(){add('in','Здравствуйте! Я бот записи салона «Пион». Напишите «меню» или нажмите кнопку ниже.');menu();});}
+  else{typing(function(){add('in','Принял. Сейчас удобнее кнопки — выберите вариант ниже.');});}
+}
+document.getElementById('send').addEventListener('click',sendText);
+txt.addEventListener('keydown',function(e){if(e.key==='Enter')sendText();});
+/* --- старт --- */
+setTimeout(function(){add('in','Здравствуйте! Я бот записи салона «Пион».\nЗаписываю к мастерам, показываю свободные окна, напоминаю за сутки и умею отменять.\n\nЭто интерактивный симулятор: попробуйте полный сценарий записи.');menu();},500);
+})();
+</script>
+</body>
+</html>
