@@ -34,6 +34,13 @@ Vanilla JS, ~45 КБ, пересчёт <16 мс, Lighthouse 99.
 из одного макета, плагин сборки серии из токенов. Поставка — 40 файлов (wb/oz × PNG/JPG), каждый ≤1 МБ.
 [Галерея серии →](https://sgubanov99-glitch.github.io/portfolio/demos/wb-cards/) · [Кейс →](https://sgubanov99-glitch.github.io/portfolio/cases/wb-cards.html)
 
+## Новая работа: TG-бот записи клиентов
+
+**Бот записи для салона красоты на Node.js 18+ без зависимостей**: машина состояний диалога
+(услуга → мастер → дата → время → подтверждение), inline-клавиатуры, занятость слотов с учётом
+длительности услуги, список записей и отмена; интерактивный симулятор диалога в браузере с той же логикой.
+[Симулятор →](https://sgubanov99-glitch.github.io/portfolio/demos/tg-booking-bot/) · [Кейс →](https://sgubanov99-glitch.github.io/portfolio/cases/tg-booking-bot.html)
+
 ## Проекты
 
 | Проект | Статус | Демо | Кейс | Стек | Срок |
@@ -42,8 +49,7 @@ Vanilla JS, ~45 КБ, пересчёт <16 мс, Lighthouse 99.
 | Лендинг кофейни «Пенка» | концепт | [demo](https://sgubanov99-glitch.github.io/portfolio/demos/cafe-landing/) | [кейс](https://sgubanov99-glitch.github.io/portfolio/cases/cafe-landing.html) | HTML/CSS/JS | 1 день |
 | Калькулятор ремонта «Смета·про» | концепт | [demo](https://sgubanov99-glitch.github.io/portfolio/demos/repair-calculator/) | [кейс](https://sgubanov99-glitch.github.io/portfolio/cases/repair-calculator.html) | Vanilla JS, localStorage | 1,5 дня |
 | Инфографика WB/Ozon (серия 10 карточек) | концепт | [галерея](https://sgubanov99-glitch.github.io/portfolio/demos/wb-cards/) | [кейс](https://sgubanov99-glitch.github.io/portfolio/cases/wb-cards.html) | Figma, Figma Plugin API | 2 дня |
-| TG-бот записи клиентов | в работе | — | — | Node.js | 2 дня |
-
+| TG-бот записи клиентов «Пион» | концепт | [симулятор](https://sgubanov99-glitch.github.io/portfolio/demos/tg-booking-bot/) | [кейс](https://sgubanov99-glitch.github.io/portfolio/cases/tg-booking-bot.html) | Node.js, Telegram Bot API | 2 дня |
 ## Стек и навыки
 
 - **Frontend:** JavaScript (ES2022), HTML5, CSS3, Canvas API, SVG-спрайты, Service Worker/PWA, IndexedDB
