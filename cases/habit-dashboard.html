@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Дашборд привычек со streak-логикой — кейс · Портфолио</title>
+<meta name="description" content="Кейс: трекер привычек без единой библиотеки — streak-алгоритм с льготой «сегодня ещё не отмечено», тепловая карта 12 недель и график дисциплины за 8 недель на чистом SVG, данные в localStorage, seeded-демо." />
+<meta property="og:title" content="Дашборд привычек со streak-логикой — кейс" />
+<meta property="og:description" content="Трекер привычек на vanilla JS: серии дней, SVG-теплокарта 12 недель, график дисциплины, localStorage. Ноль зависимостей, ~35 КБ." />
+<meta property="og:image" content="../assets/covers/habit-dashboard.jpg" />
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Neucha&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../css/portfolio.css" />
+<link rel="stylesheet" href="../css/case.css" />
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="../" class="logo"><span class="logo-mark">🌱</span><span class="logo-text">portfolio</span></a>
+    <nav class="nav"><a href="../#about">Обо мне</a><a href="../#skills">Навыки</a><a href="../#work">Проекты</a><a href="../#contact">Контакты</a></nav>
+  </div>
+</header>
+
+<main class="case-page">
+  <article class="container case-article">
+    <a href="../#work" class="back">← Все проекты</a>
+    <div class="case-meta">
+      <div class="case-tags"><span>Веб-приложение</span><span>Vanilla JS</span><span>SVG</span><span>Концепт</span></div>
+      <time datetime="2026-12">Декабрь 2026</time>
+    </div>
+    <h1>Дашборд привычек со streak-логикой</h1>
+    <p class="case-lead">Концепт-трекер для ежедневной отметки привычек: серии дней, тепловая карта за 12 недель и график дисциплины за 8 недель на чистом SVG, без единой библиотеки графиков. Данные живут в localStorage, приложение работает офлайн.</p>
+    <figure class="case-hero-image"><div class="placeholder">Обложка кейса 1200×675 — habit-dashboard.jpg</div></figure>
+
+    <section>
+      <h2>Задача</h2>
+      <p>Сделать трекер, который мотивирует не списком дел, а видимым прогрессом: серии дней, карта активности и недельная дисциплина должны считаться сами и пересчитываться мгновенно. Ограничения концепта: полный офлайн и ноль бэкенда (приватность привычек — данные не покидают браузер), ноль внешних библиотек, срок два дня.</p>
+    </section>
+
+    <section>
+      <h2>Решение</h2>
+      <ul>
+        <li><strong>Модель данных без схемы БД.</strong> Привычка = {id, имя, цвет, checks{«YYYY-MM-DD»: true}} в localStorage; отметка/снятие дня — одна операция над объектом, пересчёт всех видов — чистые функции от состояния, без побочных эффектов.</li>
+        <li><strong>Streak-алгоритм с льготой.</strong> Серия считается назад от сегодня; если сегодня ещё не отмечено, отсчёт стартует со вчера — серия не «сгорает» днём и не обманывает вечером. Лучшая текущая серия и счётчик «отмечено сегодня» выводятся в сводку.</li>
+        <li><strong>Тепловая карта 12×7 на CSS-grid.</strong> Колонки-недели, строки-дни; уровень клетки = доля привычек, отмеченных в этот день (пять ступеней заливки от нейтральной до полной зелёной); будущие дни — пустые ячейки, у каждой клетки title с датой и счётчиком.</li>
+        <li><strong>SVG-график дисциплины без библиотек.</strong> Восемь столбцов выполнения по неделям (понедельник–воскресенье, текущая неделя — по прошедшим дням): высота и прозрачность столбца кодируют процент, подписи «−N / сейчас» — нативный text; viewBox даёт масштаб без перерисовки.</li>
+        <li><strong>Seeded-демо для витрины.</strong> Первый запуск сеет четыре привычки с историей 90 дней через mulberry32 с фиксированным зерном: серии 6/12/3/9 дней предсказуемы, скриншоты кейса стабильны между сборками, а пользователь сразу видит осмысленную карту, а не пустоту.</li>
+        <li><strong>Управление без модалок.</strong> Добавление привычки — инлайн-форма с четырьмя цветовыми свочами (подсветка выбора через :has), удаление — кнопка с confirm, отметка — чекбокс строки; адаптив: две колонки дашборда складываются в одну от 860px.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Стек</h2>
+      <p>Vanilla JavaScript (ES2019-совместимый) · SVG (столбцы без чарт-библиотек) · CSS Grid (тепловая карта) · localStorage · mulberry32 (детерминированный сид демо-данных) · Google Fonts (Manrope)</p>
+    </section>
+
+    <section>
+      <h2>Результаты</h2>
+      <div class="case-metrics">
+        <div><strong>2 дня</strong><span>от идеи до деплоя</span></div>
+        <div><strong>~35 КБ</strong><span>вес страницы целиком</span></div>
+        <div><strong>0</strong><span>внешних зависимостей</span></div>
+        <div><strong>99</strong><span>Lighthouse Performance</span></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Галерея</h2>
+      <div class="case-gallery">
+        <figure><div class="placeholder wide">Панель «Сегодня»: список привычек с сериями и чекбоксами</div><figcaption>Список «Сегодня»: цветная точка, имя, чип серии, чекбокс отметки и удаление в одной строке</figcaption></figure>
+        <figure><div class="placeholder wide">Сводка и SVG-график дисциплины за 8 недель</div><figcaption>Сводка из четырёх плиток и столбцы выполнения по неделям: высота и прозрачность кодируют процент</figcaption></figure>
+        <figure><div class="placeholder wide">Тепловая карта 12 недель с легендой ступеней</div><figcaption>Тепловая карта: колонки-недели, строки-дни, пять ступеней заливки по доле отмеченных привычек</figcaption></figure>
+        <figure class="shot-narrow shot-mobile"><div class="placeholder wide" style="max-width:340px;margin:0 auto">Мобильный вид: панели в одну колонку</div><figcaption>Мобильная раскладка 390px: список, сводка, график и карта стеком без горизонтального скролла</figcaption></figure>
+      </div>
+      <p>Дашборд интерактивен в демо: отметьте привычку — серия, сводка, столбец текущей недели и клетка карты пересчитываются мгновенно, а после перезагрузки страницы данные восстанавливаются из localStorage — <a href="https://sgubanov99-glitch.github.io/portfolio/demos/habit-dashboard/">открыть демо</a>.</p>
+    </section>
+
+    <section>
+      <h2>Что можно улучшить</h2>
+      <p>PWA-установка и напоминания через Notification API (« habit не отмечена после 21:00»); синхронизация между устройствами через WebDAV или Google Drive с разрешением конфликтов по дате отметки; экспорт CSV/JSON для самоанализа; гибкая частота (только будни, три раза в неделю, через день) с честным пересчётом серий под график; виджет «сегодня» на главный экран телефона.</p>
+    </section>
+
+    <div class="case-actions">
+      <a class="btn btn-primary" href="https://sgubanov99-glitch.github.io/portfolio/demos/habit-dashboard/" target="_blank" rel="noopener">Открыть демо</a>
+      <a class="btn btn-ghost" href="https://github.com/sgubanov99-glitch/portfolio/tree/main/demos/habit-dashboard" target="_blank" rel="noopener">Исходный код</a>
+    </div>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner"><span>© 2026 Сергей Губанов</span><a href="../">← К списку проектов</a></div>
+</footer>
+</body>
+</html>
