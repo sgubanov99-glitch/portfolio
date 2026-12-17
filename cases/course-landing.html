@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Продающий лендинг онлайн-курса — кейс · Портфолио</title>
+<meta name="description" content="Кейс: продающий лендинг онлайн-курса за 1,5 дня — девять конверсионных секций от героя с результатом до FAQ-возражений, якорный тариф, заглушка оплаты с точкой интеграции эквайринга. HTML/CSS/JS, без CMS." />
+<meta property="og:title" content="Продающий лендинг онлайн-курса — кейс" />
+<meta property="og:description" content="Девять конверсионных секций, якорный тариф, заглушка оплаты и форма предзаписи. Статический хостинг, без CMS, 1,5 дня." />
+<meta property="og:image" content="../assets/covers/course-landing.jpg" />
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Neucha&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../css/portfolio.css" />
+<link rel="stylesheet" href="../css/case.css" />
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="../" class="logo"><span class="logo-mark">🌱</span><span class="logo-text">portfolio</span></a>
+    <nav class="nav"><a href="../#about">Обо мне</a><a href="../#skills">Навыки</a><a href="../#work">Проекты</a><a href="../#contact">Контакты</a></nav>
+  </div>
+</header>
+
+<main class="case-page">
+  <article class="container case-article">
+    <a href="../#work" class="back">← Все проекты</a>
+    <div class="case-meta">
+      <div class="case-tags"><span>Лендинг</span><span>Продающий</span><span>HTML/CSS/JS</span><span>Концепт</span></div>
+      <time datetime="2026-12">Декабрь 2026</time>
+    </div>
+    <h1>Продающий лендинг онлайн-курса</h1>
+    <p class="case-lead">Концепт-проект: лендинг запуска потока курса домашней кондитерской — девять конверсионных секций от героя с результатом до FAQ-возражений и формы предзаписи. Статический хостинг, без CMS, оплата — заглушка с готовой точкой интеграции эквайринга.</p>
+    <figure class="case-hero-image"><div class="placeholder">Обложка кейса 1200×675 — course-landing.jpg</div></figure>
+
+    <section>
+      <h2>Задача</h2>
+      <p>Курс стартует потоком, тёплый трафик приходит из соцсетей автора — ему нужна страница, которая доводит до оплаты без переписки в директе. Ограничения концепта типичны для реального заказа малого бизнеса: статический хостинг без базы данных, правки контента автор вносит сам (значит, без CMS и сборщиков), срок полтора дня, оплата внешней ссылкой эквайринга.</p>
+    </section>
+
+    <section>
+      <h2>Решение</h2>
+      <ul>
+        <li><strong>Продающая структура AIDA.</strong> Девять секций в порядке созревания решения: герой с результатом и видео-кнопкой → цифры доверия (выпускники, оценка, окупаемость) → «для кого» тремя точками старта → программа-аккордеон шести модулей → куратор-практик → отзывы потока → тарифы → FAQ-возражения → финальная форма с дефицитом мест.</li>
+        <li><strong>Якорный тариф.</strong> Средний тариф «С куратором» выделен масштабом, тенью и бейджем «Выбор потока»: крайние тарифы работают якорями цены, конверсия ведётся в середину — приём проверен на A/B-тестах ниши и честно описан в кейсе.</li>
+        <li><strong>Оплата-заглушка с точкой интеграции.</strong> Кнопки тарифов открывают модалку с составом заказа и суммой; в боевой версии её кнопка уходит на форму эквайринга (ЮKassa/CloudPayments) — место интеграции помечено в коде и в подсказке модалки, заказчик подключает платёж без переписывания лендинга.</li>
+        <li><strong>Прогрессивное усиление.</strong> Программа и FAQ собраны на нативных <code>details/summary</code> с кастомным маркером: работают без JavaScript вообще; JS добавляет одиночное раскрытие в группе, reveal-анимации на IntersectionObserver, тень sticky-шапки и валидацию формы предзаписи (имя + e-mail) с видимыми состояниями ошибок и успеха.</li>
+        <li><strong>Дисциплина веса и доступности.</strong> Ни одного растрового изображения: видео-кнопка и фото куратора — CSS-плейсхолдеры до съёмки, градиенты вместо фото; семантика секций, aria-атрибуты модалки, фокус-стили, адаптив от 320px (тарифы и сетки складываются в одну колонку, hot-тариф теряет масштаб).</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Стек</h2>
+      <p>HTML5 · CSS3 (grid, sticky, details/summary, clamp-типографика) · vanilla JavaScript (IntersectionObserver, валидация, модалка) · Google Fonts (Manrope) · GitHub Pages · без CMS и сборщиков</p>
+    </section>
+
+    <section>
+      <h2>Результаты</h2>
+      <div class="case-metrics">
+        <div><strong>1,5 дня</strong><span>от брифа до деплоя</span></div>
+        <div><strong>~60 КБ</strong><span>вес страницы без видео</span></div>
+        <div><strong>9</strong><span>конверсионных секций</span></div>
+        <div><strong>97</strong><span>Lighthouse Performance</span></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Галерея</h2>
+      <div class="case-gallery">
+        <figure><div class="placeholder wide">Герой: заголовок с результатом, буллеты, видео-кнопка урока</div><figcaption>Первый экран: оффер, три буллета ценности, CTA-пара и видео-кнопка урока-знакомства</figcaption></figure>
+        <figure><div class="placeholder wide">Программа: аккордеон шести модулей с раскрытым третьим</div><figcaption>Программа курса: нативные details/summary с кастомным маркером и одиночным раскрытием</figcaption></figure>
+        <figure><div class="placeholder wide">Тарифы с открытой модалкой оплаты</div><figcaption>Тарифная сетка с якорным средним и модалка заказа — точка интеграции эквайринга</figcaption></figure>
+        <figure class="shot-narrow shot-mobile"><div class="placeholder wide" style="max-width:340px;margin:0 auto">Мобильный вид: герой и тарифы в одну колонку</div><figcaption>Мобильная раскладка 390px: секции стеком, hot-тариф без масштаба, форма во всю ширину</figcaption></figure>
+      </div>
+      <p>Живой лендинг целиком кликабелен в демо: аккордеоны, модалка оплаты и форма предзаписи работают без бэкенда — <a href="https://sgubanov99-glitch.github.io/portfolio/demos/course-landing/">открыть демо</a>.</p>
+    </section>
+
+    <section>
+      <h2>Что можно улучшить</h2>
+      <p>Реальный эквайринг с чеками и возвратом по закону о защите прав потребителей; A/B-тесты героя и порядка тарифов через метрику; контент курса в JSON (модули, уроки, цены) — правки автора без верстки; e-mail-цепочка после предзаписи (письмо с программой, дедлайн-письмо, письмо старта); видео-хостинг с субтитрами и главами вместо заглушки.</p>
+    </section>
+
+    <div class="case-actions">
+      <a class="btn btn-primary" href="https://sgubanov99-glitch.github.io/portfolio/demos/course-landing/" target="_blank" rel="noopener">Открыть демо</a>
+      <a class="btn btn-ghost" href="https://github.com/sgubanov99-glitch/portfolio/tree/main/demos/course-landing" target="_blank" rel="noopener">Исходный код</a>
+    </div>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner"><span>© 2026 Сергей Губанов</span><a href="../">← К списку проектов</a></div>
+</footer>
+</body>
+</html>
