@@ -41,6 +41,14 @@ Vanilla JS, ~45 КБ, пересчёт <16 мс, Lighthouse 99.
 длительности услуги, список записей и отмена; интерактивный симулятор диалога в браузере с той же логикой.
 [Симулятор →](https://sgubanov99-glitch.github.io/portfolio/demos/tg-booking-bot/) · [Кейс →](https://sgubanov99-glitch.github.io/portfolio/cases/tg-booking-bot.html)
 
+## Новые работы: лендинг курса и дашборд привычек
+
+**Продающий лендинг онлайн-курса** — девять конверсионных секций от героя с результатом до FAQ-возражений,
+якорный тариф и заглушка оплаты с точкой интеграции эквайринга. **Дашборд привычек** — streak-логика,
+тепловая карта 12 недель и график дисциплины на чистом SVG, данные в localStorage, ноль зависимостей.
+[Курс: демо →](https://sgubanov99-glitch.github.io/portfolio/demos/course-landing/) · [кейс →](https://sgubanov99-glitch.github.io/portfolio/cases/course-landing.html) ·
+[Дашборд: демо →](https://sgubanov99-glitch.github.io/portfolio/demos/habit-dashboard/) · [кейс →](https://sgubanov99-glitch.github.io/portfolio/cases/habit-dashboard.html)
+
 ## Проекты
 
 | Проект | Статус | Демо | Кейс | Стек | Срок |
@@ -50,6 +58,9 @@ Vanilla JS, ~45 КБ, пересчёт <16 мс, Lighthouse 99.
 | Калькулятор ремонта «Смета·про» | концепт | [demo](https://sgubanov99-glitch.github.io/portfolio/demos/repair-calculator/) | [кейс](https://sgubanov99-glitch.github.io/portfolio/cases/repair-calculator.html) | Vanilla JS, localStorage | 1,5 дня |
 | Инфографика WB/Ozon (серия 10 карточек) | концепт | [галерея](https://sgubanov99-glitch.github.io/portfolio/demos/wb-cards/) | [кейс](https://sgubanov99-glitch.github.io/portfolio/cases/wb-cards.html) | Figma, Figma Plugin API | 2 дня |
 | TG-бот записи клиентов «Пион» | концепт | [симулятор](https://sgubanov99-glitch.github.io/portfolio/demos/tg-booking-bot/) | [кейс](https://sgubanov99-glitch.github.io/portfolio/cases/tg-booking-bot.html) | Node.js, Telegram Bot API | 2 дня |
+| Лендинг онлайн-курса | концепт | [demo](https://sgubanov99-glitch.github.io/portfolio/demos/course-landing/) | [кейс](https://sgubanov99-glitch.github.io/portfolio/cases/course-landing.html) | HTML/CSS/JS | 1,5 дня |
+| Дашборд привычек | концепт | [demo](https://sgubanov99-glitch.github.io/portfolio/demos/habit-dashboard/) | [кейс](https://sgubanov99-glitch.github.io/portfolio/cases/habit-dashboard.html) | Vanilla JS, SVG, localStorage | 2 дня |
+
 ## Стек и навыки
 
 - **Frontend:** JavaScript (ES2022), HTML5, CSS3, Canvas API, SVG-спрайты, Service Worker/PWA, IndexedDB
