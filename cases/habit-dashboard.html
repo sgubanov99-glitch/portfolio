@@ -7,7 +7,7 @@
 <meta name="description" content="Кейс: трекер привычек без единой библиотеки — streak-алгоритм с льготой «сегодня ещё не отмечено», тепловая карта 12 недель и график дисциплины за 8 недель на чистом SVG, данные в localStorage, seeded-демо." />
 <meta property="og:title" content="Дашборд привычек со streak-логикой — кейс" />
 <meta property="og:description" content="Трекер привычек на vanilla JS: серии дней, SVG-теплокарта 12 недель, график дисциплины, localStorage. Ноль зависимостей, ~35 КБ." />
-<meta property="og:image" content="../assets/covers/habit-dashboard.jpg" />
+<meta property="og:image" content="../assets/covers/habit-dashboard-og.png" />
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -32,7 +32,9 @@
     </div>
     <h1>Дашборд привычек со streak-логикой</h1>
     <p class="case-lead">Концепт-трекер для ежедневной отметки привычек: серии дней, тепловая карта за 12 недель и график дисциплины за 8 недель на чистом SVG, без единой библиотеки графиков. Данные живут в localStorage, приложение работает офлайн.</p>
-    <figure class="case-hero-image"><div class="placeholder">Обложка кейса 1200×675 — habit-dashboard.jpg</div></figure>
+    <figure class="case-hero-image">
+      <img src="../assets/covers/habit-dashboard.jpg" alt="Обложка кейса: дашборд привычек — панель «Сегодня», сводка с тепловой картой и лента 12 недель" />
+    </figure>
 
     <section>
       <h2>Задача</h2>
@@ -69,10 +71,10 @@
     <section>
       <h2>Галерея</h2>
       <div class="case-gallery">
-        <figure><div class="placeholder wide">Панель «Сегодня»: список привычек с сериями и чекбоксами</div><figcaption>Список «Сегодня»: цветная точка, имя, чип серии, чекбокс отметки и удаление в одной строке</figcaption></figure>
-        <figure><div class="placeholder wide">Сводка и SVG-график дисциплины за 8 недель</div><figcaption>Сводка из четырёх плиток и столбцы выполнения по неделям: высота и прозрачность кодируют процент</figcaption></figure>
-        <figure><div class="placeholder wide">Тепловая карта 12 недель с легендой ступеней</div><figcaption>Тепловая карта: колонки-недели, строки-дни, пять ступеней заливки по доле отмеченных привычек</figcaption></figure>
-        <figure class="shot-narrow shot-mobile"><div class="placeholder wide" style="max-width:340px;margin:0 auto">Мобильный вид: панели в одну колонку</div><figcaption>Мобильная раскладка 390px: список, сводка, график и карта стеком без горизонтального скролла</figcaption></figure>
+        <figure><img src="../assets/cases/habit-dashboard/01-today.png" alt="Панель «Сегодня»: список привычек с цветными точками, чипами серий и чекбоксами отметки" width="1600" height="1000" loading="lazy" /><figcaption>Список «Сегодня»: точка, имя, чип серии дней, чекбокс отметки и удаление в одной строке</figcaption></figure>
+        <figure><img src="../assets/cases/habit-dashboard/02-charts.png" alt="Сводка из четырёх плиток и SVG-график дисциплины за восемь недель" width="1600" height="1000" loading="lazy" /><figcaption>Сводка и столбцы выполнения по неделям: высота и прозрачность кодируют процент без чарт-библиотек</figcaption></figure>
+        <figure><img src="../assets/cases/habit-dashboard/03-add.png" alt="Форма добавления привычки с заполненным именем и четырьмя цветовыми свочами" width="1600" height="1000" loading="lazy" /><figcaption>Добавление привычки: инлайн-форма со свочами, выбор подсвечен через :has</figcaption></figure>
+        <figure class="shot-narrow shot-mobile"><img src="../assets/cases/habit-dashboard/04-mobile.png" alt="Мобильная раскладка дашборда: панели в одну колонку" width="780" height="1688" loading="lazy" /><figcaption>Мобильный вид 390px: список, сводка, график и теплокарта стеком без горизонтального скролла</figcaption></figure>
       </div>
       <p>Дашборд интерактивен в демо: отметьте привычку — серия, сводка, столбец текущей недели и клетка карты пересчитываются мгновенно, а после перезагрузки страницы данные восстанавливаются из localStorage — <a href="https://sgubanov99-glitch.github.io/portfolio/demos/habit-dashboard/">открыть демо</a>.</p>
     </section>
