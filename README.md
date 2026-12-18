@@ -89,6 +89,6 @@ Vanilla JS, ~45 КБ, пересчёт <16 мс, Lighthouse 99.
 
 ## Контакты
 
-Telegram: [@Voro99](https://t.me/Voro99) · e-mail: [s_gubanov@mail.ru](mailto:s_gubanov@mail.ru)
+Telegram: [@Voro99](https://t.me/Voro99) · MAX: [профиль](https://max.ru/u/f9LHodD0cOJ8Dk1U0v7mXqbJssgLTRcBTywFYnEz9uwyeHRuKMYLq8PnJ_k) · e-mail: [s_gubanov@mail.ru](mailto:s_gubanov@mail.ru)
 
 © 2026 Сергей Губанов. Все права защищены.
