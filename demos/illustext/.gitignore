@@ -1,0 +1,9 @@
+# секреты — никогда не коммитятся
+hf.token
+pollinations.token
+kandinsky.keys
+# результаты прогонов (витрина использует только examples/)
+output/
+# мусор ОС/редактора
+Thumbs.db
+desktop.ini
