@@ -11,6 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23C05B3C'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='36' font-weight='700' fill='%23F7F5F1' text-anchor='middle'%3E%D0%98%3C/text%3E%3C/svg%3E" />
 <style>
 :root{
   --paper:#F7F5F1; --card:#FFFFFF; --ink:#23201C; --muted:#6E675E;
@@ -174,10 +175,10 @@ details.prompt pre{white-space:pre-wrap;background:var(--paper);border:1px solid
     var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('on');io.unobserve(en.target);}});},{threshold:.15});
     document.querySelectorAll('.rev').forEach(function(el){io.observe(el);});
     var seen=false;
-    var ioEx=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting&&!seen){seen=true;try{ym(XXXXXX,'reachGoal','example_view');}catch(e){}ioEx.disconnect();}});},{threshold:.2});
+    var ioEx=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting&&!seen){seen=true;try{ym(115521741,'reachGoal','example_view');}catch(e){}ioEx.disconnect();}});},{threshold:.2});
     var ex=document.getElementById('example'); if(ex) ioEx.observe(ex);
     var seenP=false;
-    var ioPr=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting&&!seenP){seenP=true;try{ym(XXXXXX,'reachGoal','pricing_view');}catch(e){}ioPr.disconnect();}});},{threshold:.3});
+    var ioPr=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting&&!seenP){seenP=true;try{ym(115521741,'reachGoal','pricing_view');}catch(e){}ioPr.disconnect();}});},{threshold:.3});
     var pr=document.getElementById('price'); if(pr) ioPr.observe(pr);
   } else document.querySelectorAll('.rev').forEach(function(el){el.classList.add('on');});
   document.querySelectorAll('.js-wait').forEach(function(a){
@@ -185,6 +186,22 @@ details.prompt pre{white-space:pre-wrap;background:var(--paper);border:1px solid
   });
 })();
 </script>
-<!-- Яндекс.Метрика: вставьте счётчик сюда после создания (замените XXXXXX в скрипте выше на номер счётчика) -->
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+   (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+   m[i].l=1*new Date();
+   for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+   k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+   (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+
+   ym(115521741, "init", {
+        clickmap:true,
+        trackLinks:true,
+        accurateTrackBounce:true,
+        webvisor:true
+   });
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/115521741" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
 </body>
 </html>
