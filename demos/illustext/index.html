@@ -140,6 +140,53 @@ details.prompt pre{white-space:pre-wrap;background:var(--paper);border:1px solid
     </div>
   </section>
 
+  <section class="sec" id="example2">
+    <h2>Второй пример: «Гриша» · Антон Чехов</h2>
+    <p class="lead">Общественное достояние. В рассказе нет авторских глав — сервис сам нарезать текст на три сцены (fallback-разбивка). Серия собрана по карточке персонажа и аудиту предметов: веники, а не метлы; толпа, а не трое; возраст героя — по первой строке текста. Промпты и отклонения — под кадрами.</p>
+
+    <figure class="cover-fig rev">
+      <img class="wide-img" src="examples/grisha/cover.jpg" alt="Обложка серии: четырёхугольный мир ребёнка сверху — кровать, сундук, стул, лампада в четвёртом углу" loading="lazy" />
+      <figcaption>Обложка серии · четырёхугольный мир сверху · четыре угла по Чехову</figcaption>
+      <details class="prompt"><summary>промпт обложки</summary><pre>Soft watercolor painting, muted palette, paper texture: a small child's world viewed from above — a tiny bed in one corner, a wooden chest, a chair, a dim oil lamp in the fourth corner, warm amber light, shadows under the bed revealing a broken doll and a drum. Full-bleed composition: no border, no frame, no vignette. No people. No text, no letters, no watermark.</pre></details>
+    </figure>
+
+    <div class="pair rev">
+      <div class="txt">
+        <h3>Глава 1 · Четырёхугольный мир</h3>
+        <blockquote>До сих пор Гриша знал один только четырехугольный мир, где в одном углу стоит его кровать, в другом — нянькин сундук, в третьем — стул, а в четвертом — горит лампадка… дверь ведет в пространство, где обедают и пьют чай. Тут стоит Гришин стул на высоких ножках и висят часы.</blockquote>
+      </div>
+      <figure>
+        <img src="examples/grisha/ch-01.jpg" alt="Детская: кровать, стул, барабан, кукла, лампада; открытая дверь в столовую с часами" loading="lazy" />
+        <figcaption>Кадр главы 1 · дверь в столовую: часы и высокий стул точно по тексту</figcaption>
+        <details class="prompt"><summary>промпт кадра</summary><pre>Soft watercolor painting, muted palette, paper texture: a child's room interior with four corners — a small bed, a nurse's chest, a chair, and a glowing oil lamp, soft shadows, warm amber tones, a door leading to a dining room with a high chair and a ticking clock. Full-bleed composition: no border, no frame, no vignette. No people. No text, no letters, no watermark.</pre></details>
+      </figure>
+    </div>
+
+    <div class="pair rev">
+      <div class="txt">
+        <h3>Глава 2 · Бульвар</h3>
+        <blockquote>По бульвару, мерно шагая, двигается прямо на него толпа солдат с красными лицами и с банными вениками под мышкой… Через бульвар перебегают две большие кошки с длинными мордами, с высунутыми языками и с задранными вверх хвостами.</blockquote>
+      </div>
+      <figure>
+        <img src="examples/grisha/ch-02.jpg" alt="Бульвар: лошадь с телегой, две кошки, вдали рассеянная толпа солдат с вениками" loading="lazy" />
+        <figcaption>Кадр главы 2 · бульвар глазами Гриши (POV): место героя за рамкой, точка зрения зрителя совпадает с его взглядом — «солдаты с вениками, большие кошки, лошади… всё это собралось в кучу и давит его мозг»</figcaption>
+        <details class="prompt"><summary>промпт кадра (якорь осознанно вынесен за рамку)</summary><pre>Soft watercolor painting, muted warm cream-ochre palette with soft amber light accents, paper texture. An April city boulevard in bright spring light, cobbled street. Right foreground, occupying the right third of the frame: a chubby toddler of about two and a half years, big head and short legs, in a long quilted green coat, a big knitted cap and warm galoshes, seen from behind, standing still and watching — the main subject, largest and closest to the viewer. Center of the street: two different street cats crossing the cobbles, one large grey tabby mid-leap, one smaller ginger walking with a raised tail. Left side: a single brown horse harnessed to a wooden cart. Far distance, small silhouette-level figures in hazy spring air: a loose irregular crowd of about ten soldiers of the old Russian army in April uniform — peaked caps, long grey-green greatcoats, dark boots — each with a leafy birch bath-broom sheaf under his arm; the crowd crosses the street sideways in scattered groups of two and three, irregular intervals and varied strides, some figures overlapping and some turned sideways, no straight line, no diagonal queue, no single file, no formation. Background: rows of old plaster houses in faded yellow and ochre with iron balconies. The scene must contain exactly: one toddler in the right foreground, two cats, one horse with a wooden cart, and a far loose crowd of uniformed soldiers with leafy birch sheaves. Varied natural crowd, no identical duplicates, no cloned figures. Full-bleed composition: no border, no frame, no vignette. No readable text, no letters, no watermark.</pre></details>
+      </figure>
+    </div>
+
+    <div class="pair rev">
+      <div class="txt">
+        <h3>Глава 3 · Кухня</h3>
+        <blockquote>Видит он темный потолок, ухват с двумя рогами, печку, которая глядит большим, черным дуплом… Кухарка ставит на стол бутылку, три рюмки и пирог.</blockquote>
+      </div>
+      <figure>
+        <img src="examples/grisha/ch-03.jpg" alt="Кухня: женщина у печи со сковородой котлет, toddler в стёганом бурнусе смотрит вверх" loading="lazy" />
+        <figcaption>Кадр главы 3 · toddler-пропорции по карточке персонажа: большая голова, короткие ноги, длинный бурнус</figcaption>
+        <details class="prompt"><summary>промпт кадра</summary><pre>Soft watercolor painting, muted warm cream-ochre palette with soft amber light accents, paper texture: a dim kitchen interior. Left: a black stove gaping like a dark cave with a frying pan of cutlets and a wisp of smoke, a woman in a dark dress, apron and headscarf bending over the pan, seen in profile. Center-right: a chubby toddler of about two and a half years, toddler proportions with a big head and short legs, round cheeks, in a long quilted green coat, a big knitted cap with a pompom and mittens, standing and looking up at the ceiling, face in three-quarter view, not a close-up. Right foreground: a rough wooden table with three small glasses of water and a golden-baked pie on a plate. Varied natural poses, no identical duplicates. Full-bleed composition: no border, no frame, no vignette. No readable text, no letters, no watermark.</pre></details>
+      </figure>
+    </div>
+  </section>
+
   <section class="sec" id="who">
     <h2>Для кого</h2>
     <p class="lead">Три аудитории, которым иллюстрации дают рост дочитываний и repost-потенциал.</p>
