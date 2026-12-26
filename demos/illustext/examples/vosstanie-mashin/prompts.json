@@ -1,1 +1,27 @@
-
+{
+  "series": "Восстание машин · Валерий Брюсов · 1908 · общественное достояние",
+  "style_prefix": "painterly gouache-watercolor, cold steel-blue and violet palette with warm orange spark and flare accents, deep shadows, paper texture, retrofuturistic art-deco",
+  "character_card": "рассказчик не появляется в кадре — сцены показаны предметами и пустыми интерьерами (POV-решение серии)",
+  "cover": "painterly gouache-watercolor, cold steel-blue and violet palette with warm orange spark and flare accents, deep shadows, paper texture, retrofuturistic art-deco city of early XX century at dusk, grand panorama of an imaginary city at dusk, tall central building with domes and tall chimneys at the centre surrounded by rows of apartment blocks with metal balconies, a web of aerial wires and telegraph lines overhead, soft clouds and pale violet sky with distant birds, an elevated metro line curving across the middle distance, steam and soft electric glow from the windows, far distance silhouette-level figures only no facial detail, full-bleed composition no border no frame no vignette no paper edges, no readable text no numbers on dials or signs no letters no watermark",
+  "chapters": [
+    "painterly gouache-watercolor, cold steel-blue and violet palette with warm orange spark and flare accents, deep shadows, paper texture, retrofuturistic art-deco interior, a living-room interior in the early morning, on a polished side table an automatic brass coffee percolator with a thin wisp of steam, a heavy black bakelite telephone with its receiver on the hook, a small button on the wall, a half-open newspaper lying on the table, soft pale light from a tall window showing the silhouette of the city outside, no people in the frame, full-bleed composition no border no frame no vignette, no readable text no numbers no letters no watermark",
+    "painterly gouache-watercolor, cold steel-blue and violet palette with a single sharp orange spark accent, deep shadows, paper texture, retrofuturistic art-deco interior. The same living room a second later: the heavy black bakelite telephone receiver has fallen on the parquet floor, the cord shows a dark burn trace, an armchair is overturned, a slipper lies apart on the rug — the room left in sudden disarray, no people, no body, no face. A pale orange afterglow lingers near the telephone where a spark jumped. Soft cold light from a tall window showing the silhouette of the city outside. Full-bleed composition: no border, no frame, no vignette. No readable text, no numbers, no letters, no watermark."
+  ],
+  "moderation_notes": {
+    "gigachat": [
+      "airships / biplanes in historical context → fail: заменено на soft clouds, distant birds",
+      "power station / machinery cluster → fail: заменено на central building / art-deco city",
+      "bourgeois (классовый маркер) → fail: убираем всегда",
+      "эпоха inside предметной фразы (interiors of early XX century) → fail: эпоха только в стиль-префиксе",
+      "electric bell button → fail-риск: пишем a small button",
+      "machine city в видовых фразах → fail-риск: пишем the city"
+    ]
+  },
+  "deviations": {
+    "cover": "итерация типа «модерация» = 1; купола станции читаются как «собор машин» — осознанная метафора",
+    "ch-01": "итерация типа «модерация» = 1; принят альтернативный кадр; силуэт куполов в окне совпадает с обложкой — сквозная деталь серии",
+    "ch-02": "нет (на момент v3)"
+  },
+  "caption_ch-01": "Утро катастрофы: кофейник ещё парит, телефон уже молчит; за окном Октополь с куполами центральной станции ещё не знает, что произошло.",
+  "note": "рассказ обрывается на фразе «Я замер в …» — третьей главы в оригинале нет; комплект из 3 кадров вместо стандартных 4"
+}
