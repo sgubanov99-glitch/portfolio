@@ -1,1 +1,197 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Иллюстекст · журнал заказов</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet" />
+<style>
+:root{--paper:#F7F5F1;--card:#FFF;--ink:#23201C;--muted:#6E675E;--accent:#C05B3C;--ok:#3E8E5A;--bad:#B3402E;--line:rgba(35,32,28,.12);--r:14px}
+*{box-sizing:border-box}body{margin:0;font-family:'Manrope',system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.5;padding:24px}
+.wrap{max-width:1180px;margin:0 auto}h1{font-size:24px;font-weight:800;margin:0 0 4px}h1 b{color:var(--accent)}
+.sub{color:var(--muted);font-size:13.5px;margin:0 0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+label{font-size:12px;font-weight:700;color:var(--muted);display:block;margin-bottom:4px}
+input,select{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:14px;background:#fff}
+input[readonly]{background:var(--paper);font-weight:700}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.btn{padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:#fff;font:inherit;font-weight:700;font-size:13.5px;cursor:pointer}
+.btn-main{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn:hover{opacity:.85}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--paper);font-size:11.5px}
+.badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;color:#fff}
+.b-ok{background:var(--ok)}.b-bad{background:var(--bad)}.b-wait{background:var(--muted)}
+.verdict{font-size:14px;font-weight:700;padding:12px 16px;border-radius:var(--r);margin-bottom:16px}
+.v-ok{background:rgba(62,142,90,.12);color:var(--ok);border:1px solid var(--ok)}
+.v-bad{background:rgba(179,64,46,.10);color:var(--bad);border:1px solid var(--bad)}
+.v-wait{background:rgba(110,103,94,.10);color:var(--muted);border:1px solid var(--muted)}
+small.hint{color:var(--muted);font-size:11.5px}
+.chk{display:flex;gap:8px;align-items:center;font-size:13px;font-weight:600}
+.chk input{width:auto}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Иллюс<b>текст</b> · журнал заказов</h1>
+<p class="sub">Локальный инструмент Фазы 2.5 и далее: данные хранятся в localStorage этого браузера (ключ illustext-journal-v1). Экспорт Markdown совпадает с таблицей раздела 5 production.md. Делайте бэкап JSON перед чистками браузера.</p>
 
+<div class="verdict v-wait" id="verdict">Сухой прогон: данных недостаточно.</div>
+
+<div class="card">
+  <form id="f">
+    <div class="grid">
+      <div><label>№ заказа *</label><input id="num" required placeholder="001" /></div>
+      <div><label>Дата</label><input id="date" type="date" /></div>
+      <div style="grid-column:span 2"><label>Текст (автор / статус прав)</label><input id="text" placeholder="«Сад на крыше…», авторский" /></div>
+      <div><label>Слов</label><input id="words" placeholder="~450" /></div>
+      <div><label>Глав</label><input id="chapters" placeholder="3 (fallback)" /></div>
+      <div><label>Шаги 2–3, мин</label><input id="t23" type="number" min="0" step="1" /></div>
+      <div><label>Шаг 5, мин</label><input id="t5" type="number" min="0" step="1" /></div>
+      <div><label>Шаги 6–7, мин</label><input id="t67" type="number" min="0" step="1" /></div>
+      <div><label>Итого, мин (авто)</label><input id="total" readonly /></div>
+      <div><label>Перегенерации</label><input id="regen" type="number" min="0" step="1" value="0" /></div>
+      <div><label>Модерация (v0.4)</label><input id="mod" type="number" min="0" step="1" value="0" title="Отказы провайдера типа fail; в лимит перегенераций не входят" /></div>
+      <div><label>QC: обложка</label><input id="qc0" type="number" min="0" max="10" step="0.1" /></div>
+      <div><label>QC: ch-01</label><input id="qc1" type="number" min="0" max="10" step="0.1" /></div>
+      <div><label>QC: ch-02</label><input id="qc2" type="number" min="0" max="10" step="0.1" /></div>
+      <div><label>QC: ch-03</label><input id="qc3" type="number" min="0" max="10" step="0.1" /></div>
+      <div><label>QC средний (авто)</label><input id="qcavg" readonly /></div>
+      <div><label>Статус</label><select id="status"><option>сухой прогон</option><option>в работе</option><option>сдан</option><option>пауза</option><option>отклонён</option></select></div>
+      <div style="grid-column:span 2"><label>Примечание</label><input id="note" placeholder="замер времён по шагам" /></div>
+    </div>
+    <div class="row">
+      <span class="chk"><input id="clean10" type="checkbox" checked /> чистота и артефакты = 10/10 (обязательно по регламенту)</span>
+      <span class="chk"><input id="excl" type="checkbox" /> итерации исключены по поправкам v0.2/v0.3 (в критерий перегенераций не входят)</span>
+    </div>
+    <div class="row">
+      <button class="btn btn-main" type="submit" id="save">Сохранить заказ</button>
+      <button class="btn" type="button" id="cancel" hidden>Отменить правку</button>
+      <small class="hint">Нормативы: ≤60 мин · QC ≥8/10 · ≤2 перегенерации (без учёта исключённых и модерации) · чистота 10/10</small>
+    </div>
+  </form>
+</div>
+
+<div class="card">
+  <div class="row" style="margin:0 0 12px">
+    <button class="btn" id="md">Скопировать таблицу Markdown</button>
+    <button class="btn" id="csv">Экспорт CSV</button>
+    <button class="btn" id="json">Бэкап JSON</button>
+    <button class="btn" id="imp">Импорт JSON</button>
+    <input type="file" id="impfile" accept=".json" hidden />
+  </div>
+  <div style="overflow-x:auto"><table id="tbl"><thead><tr>
+    <th>№</th><th>Дата</th><th>Текст</th><th>Слов</th><th>Глав</th><th>2–3</th><th>5</th><th>6–7</th><th>Итого</th><th>Перег.</th><th>Модер.</th><th>QC</th><th>Чист.</th><th>Статус</th><th>Примечание</th><th></th>
+  </tr></thead><tbody></tbody></table></div>
+</div>
+</div>
+
+<script>
+const LS='illustext-journal-v1';
+let orders=JSON.parse(localStorage.getItem(LS)||'[]');
+let editId=null;
+const $=id=>document.getElementById(id);
+const save=()=>localStorage.setItem(LS,JSON.stringify(orders));
+const esc=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const pipe=s=>String(s??'').replace(/\|/g,'\\/');
+
+function calc(){
+  const t=['t23','t5','t67'].map(id=>parseFloat($(id).value)||0);
+  $('total').value = ($('t23').value||$('t5').value||$('t67').value) ? (t[0]+t[1]+t[2]) : '';
+  const q=[0,1,2,3].map(i=>parseFloat($('qc'+i).value)).filter(v=>!isNaN(v));
+  $('qcavg').value = q.length ? (q.reduce((a,b)=>a+b,0)/q.length).toFixed(1) : '';
+}
+['t23','t5','t67','qc0','qc1','qc2','qc3'].forEach(id=>$(id).addEventListener('input',calc));
+
+function checks(o){
+  const total=Number(o.total), qc=Number(o.qcavg);
+  return {
+    time: o.total!=='' && !isNaN(total) && total<=60,
+    qc: o.qcavg!=='' && !isNaN(qc) && qc>=8,
+    regen: o.excl ? true : (parseInt(o.regen||0,10)<=2),
+    clean: o.clean10!==false
+  };
+}
+function render(){
+  const tb=document.querySelector('#tbl tbody'); tb.innerHTML='';
+  orders.slice().sort((a,b)=>String(a.num).localeCompare(String(b.num))).forEach(o=>{
+    const c=checks(o);
+    const bT=c.time?'<span class="badge b-ok">≤60</span>':'<span class="badge b-bad">&gt;60</span>';
+    const bR=o.excl?'<span class="badge b-wait">искл</span>':(c.regen?'<span class="badge b-ok">≤2</span>':'<span class="badge b-bad">&gt;2</span>');
+    const bQ=c.qc?'<span class="badge b-ok">≥8</span>':'<span class="badge b-bad">&lt;8</span>';
+    tb.insertAdjacentHTML('beforeend',`<tr>
+      <td><b>${esc(o.num)}</b></td><td>${esc(o.date)}</td><td>${esc(o.text)}</td><td>${esc(o.words)}</td><td>${esc(o.chapters)}</td>
+      <td>${esc(o.t23)}</td><td>${esc(o.t5)}</td><td>${esc(o.t67)}</td><td>${esc(o.total)} ${bT}</td>
+      <td>${esc(o.regen)} ${bR}</td><td>${esc(o.mod||0)}</td><td>${esc(o.qcavg)} ${bQ}</td>
+      <td>${o.clean10!==false?'10/10':'<span class="badge b-bad">&lt;10</span>'}</td>
+      <td>${esc(o.status)}</td><td>${esc(o.note)}</td>
+      <td><button class="btn" data-e="${o.id}" style="padding:4px 10px">изм</button> <button class="btn" data-d="${o.id}" style="padding:4px 10px">✕</button></td>
+    </tr>`);
+  });
+  tb.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>loadEdit(b.dataset.e));
+  tb.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{ if(confirm('Удалить заказ '+orders.find(x=>x.id===b.dataset.d).num+'?')){ orders=orders.filter(x=>x.id!==b.dataset.d); save(); render(); } });
+  verdict();
+}
+function verdict(){
+  const need=['001','002'];
+  const found=need.map(n=>orders.find(o=>String(o.num).trim()===n));
+  const v=$('verdict');
+  if(found.some(o=>!o)){ v.className='verdict v-wait'; v.textContent='Сухой прогон: заполните заказы 001 и 002 — вердикт появится автоматически.'; return; }
+  const pass=found.map(o=>{ const c=checks(o); return c.time&&c.qc&&c.regen&&c.clean; });
+  if(pass.every(Boolean)){ v.className='verdict v-ok'; v.textContent='Сухой прогон: ПРОЙДЕН по заказам 001 и 002 — посевы и публичный лист ожидания можно открывать.'; }
+  else { v.className='verdict v-bad'; v.textContent='Сухой прогон: НЕ пройден — '+found.map((o,i)=>'заказ '+o.num+': '+(pass[i]?'ок':'нарушение нормативов')).join('; ')+'. Правка регламента/промптов и повтор.'; }
+}
+function loadEdit(id){
+  const o=orders.find(x=>x.id===id); if(!o)return; editId=id;
+  ['num','date','text','words','chapters','t23','t5','t67','regen','mod','qc0','qc1','qc2','qc3','status','note'].forEach(k=>$(k).value=o[k]??'');
+  $('clean10').checked=o.clean10!==false;
+  $('excl').checked=!!o.excl;
+  calc();
+  $('save').textContent='Сохранить изменения'; $('cancel').hidden=false;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+$('cancel').onclick=()=>{
+  editId=null; $('f').reset(); $('date').valueAsDate=new Date();
+  $('regen').value=0; $('mod').value=0; $('clean10').checked=true; $('excl').checked=false;
+  calc(); $('save').textContent='Сохранить заказ'; $('cancel').hidden=true;
+};
+$('f').onsubmit=e=>{
+  e.preventDefault();
+  const o={ id: editId||Date.now().toString(36), num:$('num').value.trim(), date:$('date').value, text:$('text').value, words:$('words').value, chapters:$('chapters').value,
+    t23:$('t23').value, t5:$('t5').value, t67:$('t67').value, total:$('total').value,
+    regen:parseInt($('regen').value||'0',10), mod:parseInt($('mod').value||'0',10),
+    qc0:$('qc0').value, qc1:$('qc1').value, qc2:$('qc2').value, qc3:$('qc3').value, qcavg:$('qcavg').value,
+    clean10:$('clean10').checked, excl:$('excl').checked, status:$('status').value, note:$('note').value };
+  if(editId){ orders=orders.map(x=>x.id===editId?o:x); } else orders.push(o);
+  save(); render(); $('cancel').onclick();
+};
+function fullNote(o){
+  let n=String(o.note||'');
+  if(o.excl) n+=(n?' · ':'')+'перегенерации исключены по поправкам v0.2/v0.3';
+  if(parseInt(o.mod||0,10)>0) n+=(n?' · ':'')+'модерация: '+o.mod+' (v0.4, вне лимита перегенераций)';
+  if(o.clean10===false) n+=(n?' · ':'')+'ВНИМАНИЕ: чистота <10/10';
+  return n;
+}
+function mdTable(){
+  const head='| № | Дата | Текст (автор/статус прав) | Слов | Глав | Шаги 2–3, мин | Шаг 5, мин | Шаги 6–7, мин | Итого, мин | Перегенерации | QC средний | Статус | Примечание |';
+  const sep='|---|---|---|---|---|---|---|---|---|---|---|---|---|';
+  const rows=orders.slice().sort((a,b)=>String(a.num).localeCompare(String(b.num))).map(o=>
+    `| ${pipe(o.num)} | ${pipe(o.date)} | ${pipe(o.text)} | ${pipe(o.words)} | ${pipe(o.chapters)} | ${pipe(o.t23)} | ${pipe(o.t5)} | ${pipe(o.t67)} | ${pipe(o.total)} | ${pipe(o.regen)} | ${pipe(o.qcavg)} | ${pipe(o.status)} | ${pipe(fullNote(o))} |`);
+  return [head,sep,...rows].join('\n');
+}
+$('md').onclick=async()=>{ const t=mdTable(); try{ await navigator.clipboard.writeText(t); alert('Таблица Markdown в буфере: вставьте в раздел 5 production.md.'); }catch(e){ const ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); alert('Скопировано.'); } };
+$('csv').onclick=()=>{
+  const cols=['num','date','text','words','chapters','t23','t5','t67','total','regen','mod','qcavg','clean10','excl','status','note'];
+  const lines=[cols.join(';')].concat(orders.map(o=>cols.map(c=>String(o[c]??'').replace(/;/g,',')).join(';')));
+  download('illustext-journal.csv','\uFEFF'+lines.join('\r\n'),'text/csv');
+};
+$('json').onclick=()=>download('illustext-journal-backup.json',JSON.stringify(orders,null,2),'application/json');
+$('imp').onclick=()=>$('impfile').click();
+$('impfile').onchange=e=>{ const f=e.target.files[0]; if(!f)return; const r=new FileReader(); r.onload=()=>{ try{ const d=JSON.parse(r.result); if(Array.isArray(d)){ orders=d; save(); render(); alert('Импортировано записей: '+d.length); } }catch(err){ alert('Не читается JSON.'); } }; r.readAsText(f); e.target.value=''; };
+function download(name,content,type){ const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([content],{type})); a.download=name; a.click(); URL.revokeObjectURL(a.href); }
+$('date').valueAsDate=new Date(); calc(); render();
+</script>
+</body>
+</html>
