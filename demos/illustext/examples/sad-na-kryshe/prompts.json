@@ -4,5 +4,11 @@
     "Soft watercolor painting, muted palette, paper texture: a dusty attic staircase inside an old house, a beam of summer light falling from an open roof hatch, a tin box with a brass key and a rusty watering can on the wooden floor. Full-bleed composition: no border, no frame, no vignette. No people. No text, no letters, no watermark.",
     "Soft watercolor painting, muted palette, paper texture: eight wooden boxes with tomato plants, basil and mint on a flat rooftop in July, a red-painted rain barrel beside them, warm sun, soft clouds over city roofs. Full-bleed composition: no border, no frame, no vignette. No people. No text, no letters, no watermark.",
     "Soft watercolor painting, muted palette, paper texture: an autumn windowsill with paper seed packets, dried calendula flowers in a newspaper envelope, a glass jar of mint seeds, soft October light through the window. Full-bleed composition: no border, no frame, no vignette. No people. No text, no letters, no watermark."
-  ]
+  ],
+  "series": "Сад на крыше дома номер семь · авторский текст (С. Губанов)",
+  "style_prefix": "painterly (gouache-watercolor), приглушённая тёплая палитра, фактура бумаги",
+  "caption_cover": "Обложка · вид с уровня крыши: стаканчики с рассадой, ящики с землёй, ржавая лейка на черепице, город на фоне",
+  "caption_ch-01": "Глава 1 · чердачная лестница: луч света из люка, жестяная коробка с латунным ключом, лейка — предметы-якоря сцены",
+  "caption_ch-02": "Глава 2 · ящики на плоской крыше: томаты с плодами, базилик, мята, skyline. Отклонение: красная бочка из промпта не вошла в кадр",
+  "caption_ch-03": "Глава 3 · осенний подоконник: пакетики, банка с семенами, ноготки на газете; печать газеты — неразборчивая фактура предмета"
 }
