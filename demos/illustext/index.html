@@ -7,11 +7,12 @@
 <meta name="description" content="Иллюстекст: сервис иллюстраций к текстам. Загрузите текст — получите обложку и по иллюстрации на главу в едином стиле. Для авторов блогов, самиздата и малых издательств. Прототип: первый пример живой." />
 <meta property="og:title" content="Иллюстекст — иллюстрации к вашему тексту" />
 <meta property="og:description" content="Обложка и иллюстрации к главам в едином стиле. Живой пример внутри." />
-<meta property="og:image" content="examples/sad-na-kryshe/cover.jpg" />
+<meta property="og:image" content="https://sgubanov99-glitch.github.io/portfolio/demos/illustext/assets/brand/illustext-og-1200x630.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet" />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23C05B3C'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='36' font-weight='700' fill='%23F7F5F1' text-anchor='middle'%3E%D0%98%3C/text%3E%3C/svg%3E" />
+<link rel="icon" href="assets/brand/illustext-favicon.svg" />
+<link rel="apple-touch-icon" href="assets/brand/illustext-favicon-192.png" />
 <style>
 :root{
   --paper:#F7F5F1; --card:#FFFFFF; --ink:#23201C; --muted:#6E675E;
@@ -24,6 +25,9 @@ body{margin:0;font-family:'Manrope',system-ui,sans-serif;color:var(--ink);backgr
 .hd{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
 .logo{font-weight:800;font-size:19px;letter-spacing:-.02em;color:var(--ink);text-decoration:none}
 .logo b{color:var(--accent)}
+.logo{display:inline-flex;align-items:center;text-decoration:none}
+.logo-svg{height:26px;width:auto;display:block}
+.logo-text{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .hd a.min{color:var(--muted);font-size:13px;font-weight:600;text-decoration:none}
 .hd a.min:hover{color:var(--accent)}
 .hero{padding:44px 0 30px;text-align:left}
@@ -73,7 +77,12 @@ details.prompt pre{white-space:pre-wrap;background:var(--paper);border:1px solid
 <body>
 <div class="wrap">
   <header class="hd">
-    <a class="logo" href="#top">Иллюс<b>текст</b></a>
+    <a class="logo" href="#top">
+      <svg class="logo-svg" viewBox="0 0 460 64" height="26" role="img" aria-label="Иллюстекст — на главную">
+        <!-- вставьте сюда содержимое assets/brand/illustext-logo-main.svg: группы/пути слоёв #mark и #wordmark, без внешнего тега <svg> -->
+      </svg>
+      <span class="logo-text">Иллюс<b>текст</b></span>
+    </a>
     <a class="min" href="https://sgubanov99-glitch.github.io/portfolio/">портфолио автора →</a>
   </header>
 
